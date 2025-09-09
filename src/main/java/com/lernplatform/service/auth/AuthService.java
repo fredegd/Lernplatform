@@ -41,7 +41,6 @@ public class AuthService {
         userProfile.setEmail(dto.email());
         userProfile.setVorname(dto.vorname());
         userProfile.setNachname(dto.nachname());
-        userProfile.setMatrikelNummer(dto.matrikelNummer());
         //diese block if-else setzt die Rolle des Users basierend auf der Email-Domain
         //z.B. alle mit @iu-pro.org bekommen die Rolle DOZENT
         //alle mit @iu-stu.org bekommen die Rolle STUDENT
@@ -50,7 +49,6 @@ public class AuthService {
             userProfile.setRole(UserRole.ROLE_DOZENT);
         } else if (userProfile.getEmail().contains("@iu-stu.org")){
             userProfile.setRole(UserRole.ROLE_STUDENT);
-            userProfile.setStudiengang(dto.studiengang());
         }else if (userProfile.getEmail().matches ("admin@iu.org")){
             userProfile.setRole(UserRole.ROLE_ADMIN);
         }

@@ -56,7 +56,6 @@ public class KursController {
         Kurs kurs = new Kurs();
         kurs.setTitel(kursForm.titel());
         kurs.setBeschreibung(kursForm.beschreibung());
-        kurs.setStudiengang(kursForm.studiengang());
         kurs.setCreatedAt(LocalDateTime.now());
         kurs.setKursLeiter(user);
         kurs.setModul(modul);
@@ -135,7 +134,6 @@ public class KursController {
 
         kurs.setTitel(kursForm.titel());
         kurs.setBeschreibung(kursForm.beschreibung());
-        kurs.setStudiengang(kursForm.studiengang());
         kurs.setModul(modul);
 
         kursRepository.save(kurs);

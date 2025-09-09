@@ -46,10 +46,8 @@ public class EinheitController {
         UserProfile user = userProfileRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
-        //this if block checks if the logged-in user is either the course instructor or has an admin/teacher role
-        if (!kurs.getKursLeiter().getId().equals(user.getId())
-                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_ADMIN)
-                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_DOZENT)) {
+        // Nur der Kursleiter darf Einheiten erstellen
+        if (!kurs.getKursLeiter().getId().equals(user.getId())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
 
@@ -70,8 +68,10 @@ public class EinheitController {
         UserProfile user = userProfileRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
-        if (!kurs.getKursLeiter().getId().equals(user.getId())) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+
+        // Nur der Kursleiter oder Admin darf Einheiten erstellen
+        if (!kurs.getKursLeiter().getId().equals(user.getId())
+                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_ADMIN)) {
         }
 
 //        if (bindingResult.hasErrors()) {

@@ -2,8 +2,9 @@
     <nav class="navbar">
         <ul class="nav-ul">
             <li><a href="/">Home</a></li>
-            <li><a href="/kurse/alle-kurse">Kurse</a></li>
-            <li><a href="/module/alle-module">Module</a></li>
+            <li sec:authorize="isAuthenticated()"><a href="/module/alle-module">Module</a></li>
+            <li sec:authorize="isAuthenticated()"><a href="/kurse/alle-kurse">Kurse</a></li>
+            <li sec:authorize="isAuthenticated()"><a href="/kurse/meine-kurse">Meine Kurse</a></li>
 
             <li sec:authorize="isAuthenticated()"><a href="/nutzerprofil">Profil</a></li>
             <li sec:authorize="isAuthenticated()">

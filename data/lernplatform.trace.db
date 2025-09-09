@@ -985,3 +985,703 @@ create global temporary table HTE_einheit(rn_ integer not null, created_at times
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
 Table "HTE_KURS" already exists; SQL statement:
 create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:52:32.176005+02:00 jdbc[233]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:52:32.176827+02:00 jdbc[233]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:52:35.361303+02:00 jdbc[243]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:52:35.364375+02:00 jdbc[243]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:54:16.381449+02:00 jdbc[253]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:54:16.382337+02:00 jdbc[253]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:55:31.909439+02:00 jdbc[263]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:55:31.910723+02:00 jdbc[263]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:59:44.458746+02:00 jdbc[273]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:59:44.459526+02:00 jdbc[273]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:00:53.040707+02:00 jdbc[283]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:00:53.041596+02:00 jdbc[283]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:01:46.349822+02:00 jdbc[293]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:01:46.350434+02:00 jdbc[293]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:02:26.446724+02:00 jdbc[303]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:02:26.447533+02:00 jdbc[303]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:03:03.783657+02:00 jdbc[313]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:03:03.785377+02:00 jdbc[313]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:04:45.602940+02:00 jdbc[323]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:04:45.603675+02:00 jdbc[323]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:05:19.713746+02:00 jdbc[333]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:05:19.714574+02:00 jdbc[333]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:07:06.426971+02:00 jdbc[343]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:07:06.427593+02:00 jdbc[343]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:08:25.955531+02:00 jdbc[353]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:08:25.957302+02:00 jdbc[353]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:10:39.143015+02:00 jdbc[363]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:10:39.144205+02:00 jdbc[363]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:14:49.189175+02:00 jdbc[373]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:14:49.190001+02:00 jdbc[373]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:16:36.928023+02:00 jdbc[383]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:16:36.928796+02:00 jdbc[383]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:17:40.652648+02:00 jdbc[393]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:17:40.653505+02:00 jdbc[393]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:19:55.738023+02:00 jdbc[403]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:19:55.740484+02:00 jdbc[403]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:24:44.363662+02:00 jdbc[413]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:24:44.364495+02:00 jdbc[413]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:26:51.318495+02:00 jdbc[423]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:26:51.319346+02:00 jdbc[423]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:28:02.016767+02:00 jdbc[433]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:28:02.017532+02:00 jdbc[433]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:32:43.351006+02:00 jdbc[443]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:32:43.352018+02:00 jdbc[443]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:46:16.246010+02:00 jdbc[453]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:46:16.248681+02:00 jdbc[453]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:46:19.301059+02:00 jdbc[463]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 17:46:19.301583+02:00 jdbc[463]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:00:14.843744Z jdbc[3]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:00:18.695806Z jdbc[4]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:00:25.397355Z jdbc[5]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:00:37.069531Z jdbc[6]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:00:40.598711Z jdbc[7]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:02:27.928374Z database: flush
+org.h2.message.DbException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:122)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1546)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:371)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:291)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2035)
+	at org.h2.mvstore.db.Store.<init>(Store.java:133)
+	at org.h2.engine.Database.<init>(Database.java:326)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:344)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at com.intellij.database.remote.jdbc.helpers.JdbcHelperImpl.connect(JdbcHelperImpl.java:769)
+	at com.intellij.database.remote.jdbc.impl.RemoteDriverImpl.connect(RemoteDriverImpl.java:152)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 32 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:996)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:286)
+	... 26 more
+2025-09-09 16:02:32.038731Z jdbc[3]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:02:37.264615Z jdbc[3]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:02:42.037987Z jdbc[4]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:02:44.087672Z jdbc[5]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:02:46.066874Z jdbc[6]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 18:07:15.713795+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 18:07:15.719594+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 18:10:43.772379+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 18:10:43.775581+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 18:11:52.210007+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 18:11:52.210657+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:34:19.983807Z jdbc[3]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:36:23.798024Z jdbc[4]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:36:25.132150Z jdbc[5]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:36:28.937099Z jdbc[6]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:36:33.248338Z jdbc[7]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:36:36.050359Z jdbc[8]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:38:50.613629Z jdbc[3]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:38:54.935297Z jdbc[4]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:39:07.393985Z jdbc[3]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:39:11.430799Z jdbc[4]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:39:14.609500Z jdbc[5]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:39:17.025095Z jdbc[6]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-09 16:39:38.093871Z jdbc[7]: exception
+java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supported.
+	at org.h2.jdbc.JdbcConnection.setClientInfo(JdbcConnection.java:1624)
+	at com.intellij.database.remote.jdbc.impl.RemoteConnectionImpl.setClientInfo(RemoteConnectionImpl.java:468)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

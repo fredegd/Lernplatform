@@ -42,7 +42,4 @@ public class UserProfileService {
     public Optional<UserProfile> findByEmail(String email) {
         return userProfileRepository.findByEmail(email);
     }
-    public Optional<UserProfile> findByMatrikelNummer(Long matrikelNummer) {
-        return this.userProfileRepository.findByMatrikelNummer(matrikelNummer);
-    }
 }

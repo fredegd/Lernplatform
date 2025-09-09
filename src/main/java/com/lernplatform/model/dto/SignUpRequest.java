@@ -9,8 +9,6 @@ public record SignUpRequest(
         @NotBlank @Size(max = 64, min = 2) String nachname,
         @NotBlank @Email String email,
         @NotBlank @Size(min = 8) String password,
-        @NotBlank @Size(min = 8) String confirmPassword,
-        Long matrikelNummer,
-        String studiengang
+        @NotBlank @Size(min = 8) String confirmPassword
 ) {
 }

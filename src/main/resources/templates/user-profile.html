@@ -14,7 +14,6 @@
         <p><strong>Vorname:</strong> <span th:text="${user.vorname}"></span></p>
         <p><strong>Nachname:</strong> <span th:text="${user.nachname}"></span></p>
         <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
-        <p><strong>Matrikelnummer:</strong> <span th:text="${user.matrikelNummer}"></span></p>
     </div>
 
     <div sec:authorize="hasAnyRole('ROLE_STUDENT', 'ROLE_DOZENT')">

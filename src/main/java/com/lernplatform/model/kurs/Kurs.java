@@ -23,9 +23,6 @@ public class Kurs {
     @GeneratedValue
     private Long id;
 
-    @Column(length = 64, nullable = false)
-    private String studiengang;
-
     @Column(length = 128, nullable = false)
     private String titel;
 

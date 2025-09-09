@@ -43,7 +43,7 @@ public class KursPageController {
     @GetMapping("/create")
     @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String showCreateKursForm(Model model) {
-        model.addAttribute("kursForm", new KursForm("", "", "", null));
+        model.addAttribute("kursForm", new KursForm("", "", null));
         model.addAttribute("module", modulRepository.findAll());
         return "create-kurs";
     }
@@ -107,18 +107,26 @@ public class KursPageController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         model.addAttribute("kurs", kurs);
-        model.addAttribute("kursForm", new KursForm(kurs.getTitel(), kurs.getBeschreibung(), kurs.getStudiengang(), kurs.getModul().getId()));
+        model.addAttribute("kursForm", new KursForm(kurs.getTitel(), kurs.getBeschreibung(), kurs.getModul().getId()));
         model.addAttribute("module", modulRepository.findAll());
 
         return "edit-kurs";
     }
 
     @GetMapping("/details/{kursId}")
-    public String showKursDetails(@PathVariable Long kursId, Model model) {
+    public String showKursDetails(@PathVariable Long kursId, Model model, @AuthenticationPrincipal String email) {
         Kurs kurs = kursRepository.findById(kursId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         List<Einheit> einheiten = kursRepository.findEinheitenByKursId(kursId);
         kurs.setEinheiten(einheiten);
+
+        // Aktuellen Benutzer für Template-Berechtigung hinzufügen
+        if (email != null) {
+            UserProfile currentUser = userProfileRepository.findByEmail(email)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+            model.addAttribute("currentUser", currentUser);
+        }
+
         model.addAttribute("kurs", kurs);
         return "kurs-details";
     }
