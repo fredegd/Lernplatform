@@ -1,0 +1,92 @@
+package com.lernplatform.controller.einheit;
+import com.lernplatform.model.dto.EinheitForm;
+import com.lernplatform.model.kurs.Kurs;
+import com.lernplatform.model.einheit.Einheit;
+import com.lernplatform.model.user.UserProfile;
+import com.lernplatform.repository.KursRepository;
+import com.lernplatform.repository.EinheitRepository;
+import com.lernplatform.repository.UserProfileRepository;
+import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.LocalDateTime;
+
+@Controller
+@RequestMapping("/einheiten")
+public class EinheitController {
+
+    private final UserProfileRepository userProfileRepository;
+    private final KursRepository kursRepository;
+    private final EinheitRepository einheitRepository;
+
+    @Autowired
+    public EinheitController(KursRepository kursRepository, UserProfileRepository userProfileRepository, EinheitRepository einheitRepository) {
+        this.kursRepository = kursRepository;
+        this.userProfileRepository = userProfileRepository;
+        this.einheitRepository = einheitRepository;
+    }
+
+    @GetMapping("/create/{kursId}")
+    public String showCreateEinheitForm(@PathVariable Long kursId,
+                                      Model model,
+                                      @AuthenticationPrincipal String email) {
+        Kurs kurs = kursRepository.findById(kursId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        UserProfile user = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        //this if block checks if the logged-in user is either the course instructor or has an admin/teacher role
+        if (!kurs.getKursLeiter().getId().equals(user.getId())
+                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ADMIN)
+                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.DOZENT)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+
+        model.addAttribute("kurs", kurs);
+        model.addAttribute("einheitForm", new EinheitForm("", ""));
+        return "create-einheit";
+    }
+
+    @PostMapping("/create/{kursId}")
+    public String createEinheit(@AuthenticationPrincipal String email,
+                              @PathVariable Long kursId,
+                              @Valid  @ModelAttribute("einheitForm") EinheitForm dto
+                              //BindingResult bindingResult
+                              ) {
+        Kurs kurs = kursRepository.findById(kursId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        UserProfile user = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        if (!kurs.getKursLeiter().getId().equals(user.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+
+//        if (bindingResult.hasErrors()) {
+//            return "create-einheit";
+//        }
+
+        Einheit einheit = new Einheit();
+        einheit.setTitel(dto.titel());
+        einheit.setEinheitInhalt(dto.einheitInhalt());
+        einheit.setKurs(kurs);
+        einheit.setCreatedAt(LocalDateTime.now());
+
+        kurs.getEinheiten().add(einheit);
+        this.kursRepository.save(kurs);
+
+        return "redirect:/kurse/details/" + kursId;
+    }
+}

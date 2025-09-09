@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kurs Details</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1 th:text="${kurs.titel}">Kurs Titel</h1>
+    <p th:text="${kurs.beschreibung}">Kurs Beschreibung</p>
+    <p><strong>Studiengang:</strong> <span th:text="${kurs.studiengang}">Studiengang</span></p>
+    <p><strong>Modul:</strong> <span th:text="${kurs.modul.titel}">Modul Titel</span></p>
+    <p><strong>Kursleiter:</strong> <span th:text="${kurs.kursLeiter.vorname} + ' ' + ${kurs.kursLeiter.nachname}">Kursleiter</span></p>
+
+    <h2>Einheiten</h2>
+    <div class="einheit-list">
+        <div class="einheit-card" th:each="einheit : ${kurs.einheiten}">
+            <h3 th:text="${einheit.titel}">Einheit Titel</h3>
+            <p th:text="${einheit.einheitInhalt}">Einheit Inhalt</p>
+        </div>
+    </div>
+    <!-- Button zum Hinzufügen einer neuen Einheit -->
+    <div th:if="${#authorization.expression('hasRole(''ADMIN'') or hasRole(''DOZENT'')')}"
+         class="add-einheit-button-container">
+        <a th:href="@{/einheiten/create/{kursId}(kursId=${kurs.id})}" class="btn btn-primary">Einheit hinzufügen</a>
+    </div>
+</div>
+</body>
+</html>

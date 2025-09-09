@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrierungsfehler</title>
+    <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+<div class="error-container">
+    <h1>Registrierung fehlgeschlagen</h1>
+    <div th:if="${param.reason} == 'password_mismatch'">
+        <p class="error-message">Die Passwörter stimmen nicht überein. Bitte versuchen Sie es erneut.</p>
+    </div>
+    <div th:unless="${param.reason} == 'password_mismatch'">
+        <p class="error-message">Ein Fehler ist aufgetreten. Bitte überprüfen Sie Ihre Eingaben.</p>
+    </div>
+    <a class="back-link" href="/register">Zurück zur Registrierung</a>
+</div>
+</body>
+</html>

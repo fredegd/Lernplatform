@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Alle Module</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Alle Module</h1>
+    <div th:if="${module.isEmpty()}">
+        <p>Keine Module gefunden.</p>
+    </div>
+    <div th:unless="${module.isEmpty()}">
+        <ul>
+            <li th:each="modul : ${module}">
+                <a th:href="@{/module/{modulId}(modulId=${modul.id})}" th:text="${modul.titel}">Modul Titel</a>
+            </li>
+        </ul>
+    </div>
+    <div sec:authorize="hasRole('DOZENT')">
+        <a href="/module/create" class="button">Neues Modul erstellen</a>
+    </div>
+</div>
+</body>
+</html>

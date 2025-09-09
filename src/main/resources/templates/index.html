@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Lernplattform</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Willkommen auf der Lernplattform!</h1>
+    <p>Wählen Sie einen Kurs aus, um zu beginnen.</p>
+    <p><a href="/register">Noch keinen Account? Hier registrieren!</a></p>
+</div>
+</body>
+</html>

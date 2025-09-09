@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Meine Kurse</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Meine Kurse</h1>
+
+    <div class="course-list">
+        <div class="course-card" th:each="kurs : ${kurse}">
+            <h2 th:text="${kurs.titel}">Kurs Titel</h2>
+            <p th:text="${kurs.beschreibung}">Kurs Beschreibung</p>
+            <p><strong>Studiengang:</strong> <span th:text="${kurs.studiengang}">Studiengang</span></p>
+            <p><strong>Modul:</strong> <span th:text="${kurs.modul.titel}">Modul Titel</span></p>
+            <p><strong>Kursleiter:</strong> <span th:text="${kurs.kursLeiter.vorname} + ' ' + ${kurs.kursLeiter.nachname}">Kursleiter</span></p>
+            <a th:href="@{/kurse/details/{kursId}(kursId=${kurs.id})}">Details</a>
+
+            <div sec:authorize="authentication.name == #vars.kurs.kursLeiter.email">
+                <a th:href="@{/kurse/{kursId}/edit(kursId=${kurs.id})}">Edit</a>
+                <a th:href="@{/einheiten/create/{kursId}(kursId=${kurs.id})}">Einheit hinzufügen</a>
+                <form th:action="@{/kurse/{kursId}/delete(kursId=${kurs.id})}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+                <h3>Teilnehmende:</h3>
+                <ul>
+                    <li th:each="teilnehmer : ${kurs.teilnehmende}">
+                        <span th:text="${teilnehmer.vorname} + ' ' + ${teilnehmer.nachname}"></span>
+                        <form th:action="@{/kurse/{kursId}/remove/{userId}(kursId=${kurs.id}, userId=${teilnehmer.id})}" method="post">
+                            <button type="submit">Entfernen</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

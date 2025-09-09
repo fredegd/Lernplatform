@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Einheit erstellen</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Einheit hinzufügen</h1>
+    <form th:action="@{/einheiten/create/{id}(id=${kurs.id})}" th:object="${einheitForm}" method="post">
+        <div>
+            <label for="titel">Titel:</label>
+            <input type="text" id="titel" th:field="*{titel}" required>
+        </div>
+        <div>
+            <label for="einheitInhalt">Inhalt:</label>
+            <textarea id="einheitInhalt" th:field="*{einheitInhalt}" required></textarea>
+        </div>
+        <div>
+            <a th:href="@{/kurse/alle-kurse}" class="btn-secondary">Abbrechen</a>
+            <button type="submit">Einheit erstellen</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

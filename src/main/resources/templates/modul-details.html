@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Modul Details</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1 th:text="${modul.titel}">Modul Titel</h1>
+    <p th:text="${modul.beschreibung}">Beschreibung</p>
+
+    <h2>Kurse in diesem Modul</h2>
+    <div th:if="${modul.kurse.isEmpty()}">
+        <p>In diesem Modul gibt es keine Kurse.</p>
+    </div>
+    <div th:unless="${modul.kurse.isEmpty()}">
+        <ul>
+            <li th:each="kurs : ${modul.kurse}">
+                <a th:href="@{/kurse/details/{kursId}(kursId=${kurs.id})}" th:text="${kurs.titel}">Kurs Titel</a>
+            </li>
+        </ul>
+    </div>
+
+    <div sec:authorize="hasRole('DOZENT')">
+        <a th:href="@{/module/{modulId}/edit(modulId=${modul.id})}" class="button">Modul bearbeiten</a>
+        <form th:action="@{/module/{modulId}/delete(modulId=${modul.id})}" method="post" style="display:inline;">
+            <button type="submit" class="button delete-button">Modul löschen</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

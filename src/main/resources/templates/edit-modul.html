@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modul bearbeiten</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Modul bearbeiten</h1>
+    <form th:action="@{/module/{modulId}/edit(modulId=${modul.id})}" method="post" th:object="${modul}">
+        <div>
+            <label for="titel">Titel:</label>
+            <input type="text" id="titel" th:field="*{titel}" required>
+        </div>
+        <div>
+            <label for="beschreibung">Beschreibung:</label>
+            <textarea id="beschreibung" th:field="*{beschreibung}" required></textarea>
+        </div>
+        <button type="submit">Änderungen speichern</button>
+    </form>
+</div>
+</body>
+</html>

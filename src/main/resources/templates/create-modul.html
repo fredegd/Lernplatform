@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modul erstellen</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container">
+    <h1>Modul erstellen</h1>
+    <form th:action="@{/module/create}" method="post" th:object="${modul}">
+        <div>
+            <label for="titel">Titel:</label>
+            <input type="text" id="titel" th:field="*{titel}" required>
+        </div>
+        <div>
+            <label for="beschreibung">Beschreibung:</label>
+            <textarea id="beschreibung" th:field="*{beschreibung}" required></textarea>
+        </div>
+        <button type="submit">Modul erstellen</button>
+    </form>
+</div>
+</body>
+</html>
