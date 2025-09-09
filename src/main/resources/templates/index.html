@@ -8,10 +8,19 @@
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 
-<div class="container">
-    <h1>Willkommen auf der Lernplattform!</h1>
-    <p>Wählen Sie einen Kurs aus, um zu beginnen.</p>
-    <p><a href="/register">Noch keinen Account? Hier registrieren!</a></p>
+    <div class="container" sec:authorize="isAuthenticated()">
+        <h1>Willkommen auf der Lernplattform  <span th:text="${currentUser.vorname}"></span>!</h1>
+        <p>
+         <a href="/nutzerprofil">Hier geht es zu deinem Profil</a>
+        </p>
+        <p>
+         oder <a href="/kurse/alle-kurse">Wähle einen Kurs aus</a> </p>
+    </div>
+
+    <div sec:authorize="!isAuthenticated()">
+        <h1>Willkommen auf der IU Lernplattform!</h1>
+        <p><a href="/login">Logge dich ein</a> um loszulegen.</p>
+    </div>
 </div>
 </body>
 </html>

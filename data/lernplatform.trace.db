@@ -475,3 +475,513 @@ create global temporary table HTE_einheit(rn_ integer not null, created_at times
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
 Table "HTE_KURS" already exists; SQL statement:
 create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:31:45.255514+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:31:45.258915+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:40:05.443689+02:00 database: flush
+org.h2.message.DbException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:122)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1546)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:371)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:291)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2035)
+	at org.h2.mvstore.db.Store.<init>(Store.java:133)
+	at org.h2.engine.Database.<init>(Database.java:326)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:344)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:370)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:207)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:126)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:485)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:61)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:334)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:129)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:81)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:45)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:226)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:194)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:171)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1442)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1513)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.lernplatform.LernplatformApplication.main(LernplatformApplication.java:9)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 63 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:996)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:286)
+	... 57 more
+2025-09-09 15:40:07.293645+02:00 database: flush
+org.h2.message.DbException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:122)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1546)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:371)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:291)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2035)
+	at org.h2.mvstore.db.Store.<init>(Store.java:133)
+	at org.h2.engine.Database.<init>(Database.java:326)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:344)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:370)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:207)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:126)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:485)
+	at org.hibernate.query.sqm.mutation.internal.temptable.GlobalTemporaryTableStrategy.prepare(GlobalTemporaryTableStrategy.java:91)
+	at org.hibernate.persister.entity.AbstractEntityPersister.lambda$prepareMappingModel$13(AbstractEntityPersister.java:5296)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess$PostInitCallbackEntry.process(MappingModelCreationProcess.java:246)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess.executePostInitCallbacks(MappingModelCreationProcess.java:106)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess.execute(MappingModelCreationProcess.java:88)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess.process(MappingModelCreationProcess.java:42)
+	at org.hibernate.metamodel.model.domain.internal.MappingMetamodelImpl.finishInitialization(MappingMetamodelImpl.java:200)
+	at org.hibernate.internal.SessionFactoryImpl.initializeMappingModel(SessionFactoryImpl.java:373)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:302)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.lernplatform.LernplatformApplication.main(LernplatformApplication.java:9)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 60 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:996)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:286)
+	... 54 more
+2025-09-09 15:40:08.303724+02:00 database: flush
+org.h2.message.DbException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:122)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1546)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:371)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:291)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2035)
+	at org.h2.mvstore.db.Store.<init>(Store.java:133)
+	at org.h2.engine.Database.<init>(Database.java:326)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:344)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:370)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:207)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:126)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:485)
+	at org.hibernate.query.sqm.mutation.internal.temptable.GlobalTemporaryTableStrategy.prepare(GlobalTemporaryTableStrategy.java:91)
+	at org.hibernate.persister.entity.AbstractEntityPersister.lambda$prepareMappingModel$13(AbstractEntityPersister.java:5296)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess$PostInitCallbackEntry.process(MappingModelCreationProcess.java:246)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess.executePostInitCallbacks(MappingModelCreationProcess.java:106)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess.execute(MappingModelCreationProcess.java:88)
+	at org.hibernate.metamodel.mapping.internal.MappingModelCreationProcess.process(MappingModelCreationProcess.java:42)
+	at org.hibernate.metamodel.model.domain.internal.MappingMetamodelImpl.finishInitialization(MappingMetamodelImpl.java:200)
+	at org.hibernate.internal.SessionFactoryImpl.initializeMappingModel(SessionFactoryImpl.java:373)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:302)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.lernplatform.LernplatformApplication.main(LernplatformApplication.java:9)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 60 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:996)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:286)
+	... 54 more
+2025-09-09 15:40:09.485298+02:00 database: flush
+org.h2.message.DbException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:122)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1546)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:371)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:291)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2035)
+	at org.h2.mvstore.db.Store.<init>(Store.java:133)
+	at org.h2.engine.Database.<init>(Database.java:326)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:344)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:370)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:207)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:126)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:485)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:46)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:39)
+	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:63)
+	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:43)
+	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
+	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:93)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:280)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:144)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:141)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:324)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:463)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1517)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.lernplatform.LernplatformApplication.main(LernplatformApplication.java:9)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Allgemeiner Fehler: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]" [50000-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 67 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: /Users/Federico/Documents/Duale_Studium/Kurse/Programmieren_von_WEB_anwendung/Pruefung/Hausarbeit/neueversuch/learnplatform/data/lernplatform.mv.db [2.3.232/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:996)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:286)
+	... 61 more
+2025-09-09 15:44:10.901990+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:44:10.905777+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:46:18.164776+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:46:18.165545+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:47:40.343313+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 15:47:40.346257+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:00:39.020072+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:00:39.023390+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:04:05.075530+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:04:05.076675+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:04:14.993054+02:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:04:14.994173+02:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:07:00.344300+02:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:07:00.345346+02:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:09:15.521047+02:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:09:15.522208+02:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:12:04.263831+02:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:12:04.265544+02:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:13:02.838704+02:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:13:02.839625+02:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:15:35.251155+02:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:15:35.252080+02:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:16:45.884091+02:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:16:45.884811+02:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:16:59.790610+02:00 jdbc[113]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:16:59.791353+02:00 jdbc[113]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:17:32.953547+02:00 jdbc[123]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:17:32.954552+02:00 jdbc[123]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:21:55.378144+02:00 jdbc[133]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:21:55.379046+02:00 jdbc[133]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:27:01.171448+02:00 jdbc[143]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:27:01.172441+02:00 jdbc[143]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:28:12.814301+02:00 jdbc[153]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:28:12.815299+02:00 jdbc[153]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:30:39.940483+02:00 jdbc[163]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:30:39.941868+02:00 jdbc[163]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:31:11.254782+02:00 jdbc[173]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:31:11.255636+02:00 jdbc[173]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:32:21.619368+02:00 jdbc[183]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:32:21.620330+02:00 jdbc[183]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:34:29.687798+02:00 jdbc[193]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:34:29.690566+02:00 jdbc[193]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:36:56.315885+02:00 jdbc[203]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:36:56.316756+02:00 jdbc[203]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:38:51.404817+02:00 jdbc[213]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:38:51.405449+02:00 jdbc[213]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:39:30.574182+02:00 jdbc[223]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-09 16:39:30.575010+02:00 jdbc[223]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, studiengang varchar(64), titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]

@@ -25,9 +25,12 @@
                 <form th:action="@{/kurse/{kursId}/anmelden(kursId=${kurs.id})}" method="post">
                     <button type="submit" th:if="${!kurs.teilnehmende.contains(user)}">Einschreiben</button>
                 </form>
+                <div th:if="${kurs.teilnehmende.contains(user)}">
+                    Du bist zu diesem Kurs eingeschrieben.
                 <form th:action="@{/kurse/{kursId}/abmelden(kursId=${kurs.id})}" method="post">
-                    <button type="submit" th:if="${kurs.teilnehmende.contains(user)}">Ausschreiben</button>
+                    <button type="submit" >Ausschreiben</button>
                 </form>
+                </div>
             </div>
 
             <div sec:authorize="authentication.name == #vars.kurs.kursLeiter.email">
