@@ -23,11 +23,14 @@ public class SecurityConfig {
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/**", "/alle-studenten", "/alle-dozenten").hasRole("ADMIN") // zugriff auf diese pfade ist nur für admins erlaubt
-                        .requestMatchers("/einheiten/create/**").hasAnyRole("DOZENT", "ADMIN")
+                        .requestMatchers("/einheiten/create/**").hasRole("DOZENT")
+                        .requestMatchers("/kurse/create").hasAnyRole("DOZENT", "ADMIN") // Kurs erstellen für Dozenten und Admins
+                        .requestMatchers("/kurse/meine-kurse").authenticated() // Meine Kurse für alle authentifizierten Rollen
+                        .requestMatchers("/nutzerprofil").authenticated() // Nutzerprofil für alle eingeloggten Benutzer
                         .requestMatchers(
                                 "/register", "/login", "/signup_error",
                                 "/auth/register", "/auth/login",
-                                "*.css", "/courses/all-courses",
+                                "*.css", "/kurse/alle-kurse",
                                 "/h2-console/**", "/").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form

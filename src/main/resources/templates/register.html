@@ -39,9 +39,9 @@
         <div>
             <label for="role">Rolle:</label>
             <select id="role" name="role" required onchange="toggleStudiengangField()">
-                <option value="STUDENT">Student</option>
-                <option value="DOZENT">Kursleiter</option>
-                <option value="ADMIN">Administrator</option>
+                <option value="ROLE_STUDENT">Student</option>
+                <option value="ROLE_DOZENT">Kursleiter</option>
+                <option value="ROLE_ADMIN">Administrator</option>
             </select>
         </div>
         <div id="studiengangField" style="display:none;">
@@ -55,7 +55,7 @@
     function toggleStudiengangField() {
         var role = document.getElementById('role').value;
         var field = document.getElementById('studiengangField');
-        field.style.display = (role === 'STUDENT') ? 'block' : 'none';
+        field.style.display = (role === 'ROLE_STUDENT') ? 'block' : 'none';
     }
     document.addEventListener('DOMContentLoaded', function() {
         toggleStudiengangField();

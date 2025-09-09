@@ -15,17 +15,17 @@
         <p><strong>Nachname:</strong> <span th:text="${user.nachname}"></span></p>
         <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
         <p><strong>Matrikelnummer:</strong> <span th:text="${user.matrikelNummer}"></span></p>
-        <p>
-            <strong>Role:</strong>
-            <span th:switch="${user.role}">
-                <span th:case="${T(com.lernplatform.model.auth.UserRole).ADMIN}">Administrator</span>
-                <span th:case="${T(com.lernplatform.model.auth.UserRole).DOZENT}">Kursleiter</span>
-                <span th:case="${T(com.lernplatform.model.auth.UserRole).STUDENT}">Student</span>
-            </span>
-        </p>
-        <p th:if="${user.role == T(com.lernplatform.model.auth.UserRole).STUDENT}">
-            <strong>Studiengang:</strong> <span th:text="${user.studiengang}"></span>
-        </p>
+<!--        <p>-->
+<!--            <strong>Role:</strong>-->
+<!--            <span th:switch="${user.role}">-->
+<!--                <span th:case="${T(com.lernplatform.model.auth.UserRole).ROLE_ADMIN}">Administrator</span>-->
+<!--                <span th:case="${T(com.lernplatform.model.auth.UserRole).ROLE_DOZENT}">Kursleiter</span>-->
+<!--                <span th:case="${T(com.lernplatform.model.auth.UserRole).ROLE_STUDENT}">Student</span>-->
+<!--            </span>-->
+<!--        </p>-->
+<!--        <p th:if="${user.role == T(com.lernplatform.model.auth.UserRole).ROLE_STUDENT}">-->
+<!--            <strong>Studiengang:</strong> <span th:text="${user.studiengang}"></span>-->
+<!--        </p>-->
     </div>
 </div>
 </body>

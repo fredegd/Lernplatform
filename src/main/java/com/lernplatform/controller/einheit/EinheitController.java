@@ -48,8 +48,8 @@ public class EinheitController {
 
         //this if block checks if the logged-in user is either the course instructor or has an admin/teacher role
         if (!kurs.getKursLeiter().getId().equals(user.getId())
-                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ADMIN)
-                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.DOZENT)) {
+                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_ADMIN)
+                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_DOZENT)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
 

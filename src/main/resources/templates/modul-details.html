@@ -24,7 +24,7 @@
         </ul>
     </div>
 
-    <div sec:authorize="hasRole('DOZENT')">
+    <div sec:authorize="hasRole('ROLE_DOZENT')">
         <a th:href="@{/module/{modulId}/edit(modulId=${modul.id})}" class="button">Modul bearbeiten</a>
         <form th:action="@{/module/{modulId}/delete(modulId=${modul.id})}" method="post" style="display:inline;">
             <button type="submit" class="button delete-button">Modul löschen</button>

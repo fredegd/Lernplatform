@@ -61,7 +61,7 @@ public class UserProfile {
         this.setPassword(password);
         this.setRole(role);
         this.setMatrikelNummer(matrikelNummer);
-        if (role == UserRole.STUDENT) {
+        if (role == UserRole.ROLE_STUDENT) {
             this.studiengang = studiengang;
         }
     }
@@ -70,14 +70,14 @@ public class UserProfile {
 //diese getter und setter überschreiben die von Lombok generierten Methoden
 //und stellen sicher, dass nur Studenten einen Studiengang zugewiesen bekommen können
     public String getStudiengang() {
-        if (this.role == UserRole.STUDENT) {
+        if (this.role == UserRole.ROLE_STUDENT) {
             return studiengang;
         }
         return null;
     }
 
     public void setStudiengang(String studiengang) {
-        if (this.role == UserRole.STUDENT) {
+        if (this.role == UserRole.ROLE_STUDENT) {
             this.studiengang = studiengang;
         }else{
             this.studiengang = null;

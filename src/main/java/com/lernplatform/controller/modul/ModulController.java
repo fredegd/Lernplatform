@@ -24,7 +24,7 @@ public class ModulController {
     }
 
     @PostMapping("/create")
-    @PreAuthorize("hasRole('DOZENT')")
+    @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String createModul(@ModelAttribute("modul") @Valid Modul modul, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return "create-modul";
@@ -34,7 +34,7 @@ public class ModulController {
     }
 
     @PostMapping("/{modulId}/edit")
-    @PreAuthorize("hasRole('DOZENT')")
+    @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String updateModul(@PathVariable Long modulId, @ModelAttribute("modul") @Valid Modul modulDetails, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return "edit-modul";
@@ -48,7 +48,7 @@ public class ModulController {
     }
 
     @PostMapping("/{modulId}/delete")
-    @PreAuthorize("hasRole('DOZENT')")
+    @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String deleteModul(@PathVariable Long modulId) {
         modulRepository.deleteById(modulId);
         return "redirect:/module/alle-module";

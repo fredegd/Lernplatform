@@ -3,8 +3,8 @@
         <ul class="nav-ul">
             <li><a href="/">Home</a></li>
             <li><a href="/kurse/alle-kurse">Alle Kurse</a></li>
-            <li sec:authorize="hasAnyRole('STUDENT', 'DOZENT')"><a href="/kurse/meine-kurse">Meine Kurse</a></li>
-            <li sec:authorize="hasAnyRole('DOZENT','ADMIN')"><a href="/kurse/create">Neuer Kurs</a></li>
+            <li sec:authorize="hasAnyRole('ROLE_STUDENT', 'ROLE_DOZENT')"><a href="/kurse/meine-kurse">Meine Kurse</a></li>
+            <li sec:authorize="hasAnyRole('ROLE_DOZENT','ROLE_ADMIN')"><a href="/kurse/create">Neuer Kurs</a></li>
             <li sec:authorize="isAuthenticated()"><a href="/nutzerprofil">Profil</a></li>
             <li sec:authorize="isAuthenticated()">
 

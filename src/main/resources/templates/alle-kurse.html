@@ -21,7 +21,7 @@
             <p><strong>Modul:</strong> <span th:text="${kurs.modul.titel}">Modul Titel</span></p>
             <p><strong>Kursleiter:</strong> <span th:text="${kurs.kursLeiter.vorname} + ' ' + ${kurs.kursLeiter.nachname}">Kursleiter</span></p>
 
-            <div sec:authorize="hasRole('STUDENT')">
+            <div sec:authorize="hasRole('ROLE_STUDENT')">
                 <form th:action="@{/kurse/{kursId}/anmelden(kursId=${kurs.id})}" method="post">
                     <button type="submit" th:if="${!kurs.teilnehmende.contains(user)}">Einschreiben</button>
                 </form>

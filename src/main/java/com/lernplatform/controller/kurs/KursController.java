@@ -41,7 +41,7 @@ public class KursController {
     }
 
     @PostMapping("/create")
-    @PreAuthorize("hasRole('DOZENT')")
+    @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String createKurs(@ModelAttribute("kursForm") @Valid KursForm kursForm, BindingResult bindingResult, @AuthenticationPrincipal String email) {
         if (bindingResult.hasErrors()) {
             return "create-kurs";

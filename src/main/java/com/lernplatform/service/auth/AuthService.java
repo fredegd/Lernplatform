@@ -47,12 +47,12 @@ public class AuthService {
         //alle mit @iu-stu.org bekommen die Rolle STUDENT
         //nutzer mit genau "admin@iu.org" wird ADMIN zugewiesen
         if (userProfile.getEmail().contains("@iu-pro.org")){
-            userProfile.setRole(UserRole.DOZENT);
+            userProfile.setRole(UserRole.ROLE_DOZENT);
         } else if (userProfile.getEmail().contains("@iu-stu.org")){
-            userProfile.setRole(UserRole.STUDENT);
+            userProfile.setRole(UserRole.ROLE_STUDENT);
             userProfile.setStudiengang(dto.studiengang());
         }else if (userProfile.getEmail().matches ("admin@iu.org")){
-            userProfile.setRole(UserRole.ADMIN);
+            userProfile.setRole(UserRole.ROLE_ADMIN);
         }
         return this.userProfileRepository.save(userProfile);
     }

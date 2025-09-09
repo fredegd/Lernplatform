@@ -41,7 +41,7 @@ public class KursPageController {
     }
 
     @GetMapping("/create")
-    @PreAuthorize("hasRole('DOZENT')")
+    @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String showCreateKursForm(Model model) {
         model.addAttribute("kursForm", new KursForm("", "", "", null));
         model.addAttribute("module", modulRepository.findAll());
@@ -49,12 +49,13 @@ public class KursPageController {
     }
 
     @GetMapping("/meine-kurse")
+    @PreAuthorize("hasAnyRole('ROLE_STUDENT', 'ROLE_DOZENT', 'ROLE_ADMIN')")
     public String showMeineKurse(Model model, @AuthenticationPrincipal String email) {
         UserProfile user = userProfileRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         List<Kurs> kurse;
-        if (user.getRole() == UserRole.DOZENT) {
+        if (user.getRole() == UserRole.ROLE_DOZENT || user.getRole() == UserRole.ROLE_ADMIN) {
             kurse = kursRepository.findByKursLeiter_IdOrderByCreatedAtDesc(user.getId());
         } else {
             kurse = new ArrayList<>(user.getEnrolledKurse());

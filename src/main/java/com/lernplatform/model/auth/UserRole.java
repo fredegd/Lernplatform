@@ -1,5 +1,5 @@
 package com.lernplatform.model.auth;
 
 public enum UserRole {
-    ADMIN,  DOZENT, STUDENT;
+    ROLE_ADMIN,  ROLE_DOZENT, ROLE_STUDENT;
 }

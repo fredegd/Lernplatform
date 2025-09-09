@@ -23,7 +23,7 @@
         </div>
     </div>
     <!-- Button zum Hinzufügen einer neuen Einheit -->
-    <div th:if="${#authorization.expression('hasRole(''ADMIN'') or hasRole(''DOZENT'')')}"
+    <div th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'') or hasRole(''ROLE_DOZENT'')')}"
          class="add-einheit-button-container">
         <a th:href="@{/einheiten/create/{kursId}(kursId=${kurs.id})}" class="btn btn-primary">Einheit hinzufügen</a>
     </div>

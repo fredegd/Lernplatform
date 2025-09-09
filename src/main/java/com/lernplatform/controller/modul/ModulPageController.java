@@ -41,14 +41,14 @@ public class ModulPageController {
     }
 
     @GetMapping("/create")
-    @PreAuthorize("hasRole('DOZENT')")
+    @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String showCreateModulForm(Model model) {
         model.addAttribute("modul", new Modul());
         return "create-modul";
     }
 
     @GetMapping("/{modulId}/edit")
-    @PreAuthorize("hasRole('DOZENT')")
+    @PreAuthorize("hasRole('ROLE_DOZENT')")
     public String showEditModulForm(@PathVariable Long modulId, Model model) {
         Modul modul = modulRepository.findById(modulId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
