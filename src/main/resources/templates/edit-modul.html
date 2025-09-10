@@ -10,14 +10,16 @@
 
 <div class="container">
     <h1>Modul bearbeiten</h1>
-    <form th:action="@{/module/{modulId}/edit(modulId=${modul.id})}" method="post" th:object="${modul}">
+    <form th:action="@{/module/{modulId}/edit(modulId=${modulId})}" method="post" th:object="${modulForm}">
         <div>
             <label for="titel">Titel:</label>
             <input type="text" id="titel" th:field="*{titel}" required>
+            <div th:if="${#fields.hasErrors('titel')}" th:errors="*{titel}" class="error"></div>
         </div>
         <div>
             <label for="beschreibung">Beschreibung:</label>
             <textarea id="beschreibung" th:field="*{beschreibung}" required></textarea>
+            <div th:if="${#fields.hasErrors('beschreibung')}" th:errors="*{beschreibung}" class="error"></div>
         </div>
         <button type="submit">Änderungen speichern</button>
     </form>

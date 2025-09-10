@@ -1,5 +1,6 @@
 package com.lernplatform.controller.kurs;
 
+import com.lernplatform.model.auth.UserRole;
 import com.lernplatform.model.dto.KursForm;
 import com.lernplatform.model.kurs.Kurs;
 import com.lernplatform.model.modul.Modul;
@@ -41,14 +42,24 @@ public class KursController {
     }
 
     @PostMapping("/create")
-    @PreAuthorize("hasRole('ROLE_DOZENT')")
-    public String createKurs(@ModelAttribute("kursForm") @Valid KursForm kursForm, BindingResult bindingResult, @AuthenticationPrincipal String email) {
+    @PreAuthorize("hasAnyRole('ROLE_DOZENT', 'ROLE_ADMIN')")
+    public String createKurs(@ModelAttribute("kursForm") @Valid KursForm kursForm,
+                             BindingResult bindingResult,
+                             @AuthenticationPrincipal String email) {
         if (bindingResult.hasErrors()) {
             return "create-kurs";
         }
 
-        UserProfile user = userProfileRepository.findByEmail(email)
+        UserProfile currentUser = userProfileRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        UserProfile kursLeiter;
+        if (currentUser.getRole() == UserRole.ROLE_ADMIN) {
+            kursLeiter = userProfileRepository.findById(kursForm.kursLeiterId())
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Kursleiter not found"));
+        } else {
+            kursLeiter = currentUser;
+        }
 
         Modul modul = modulRepository.findById(kursForm.modulId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
@@ -57,7 +68,7 @@ public class KursController {
         kurs.setTitel(kursForm.titel());
         kurs.setBeschreibung(kursForm.beschreibung());
         kurs.setCreatedAt(LocalDateTime.now());
-        kurs.setKursLeiter(user);
+        kurs.setKursLeiter(kursLeiter);
         kurs.setModul(modul);
 
         this.kursRepository.save(kurs);
@@ -83,7 +94,8 @@ public class KursController {
 
     @PostMapping("/{kursId}/abmelden")
     @Transactional
-    public String unregisterFromKurs(@PathVariable Long kursId, @AuthenticationPrincipal String email) {
+    public String unregisterFromKurs(@PathVariable Long kursId,
+                                     @AuthenticationPrincipal String email) {
         Kurs kurs = kursRepository.findById(kursId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         UserProfile user = userProfileRepository.findByEmail(email)
@@ -98,7 +110,7 @@ public class KursController {
 
     @PostMapping("/{kursId}/remove/{userId}")
     @Transactional
-    @PreAuthorize("@kursRepository.findById(#kursId).get().getKursLeiter().getEmail() == authentication.name")
+    @PreAuthorize("hasRole('ROLE_ADMIN') or @kursRepository.findById(#kursId).get().getKursLeiter().getEmail() == authentication.name")
     public String removeParticipant(@PathVariable Long kursId, @PathVariable Long userId) {
         Kurs kurs = kursRepository.findById(kursId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
@@ -113,18 +125,21 @@ public class KursController {
     }
 
     @PostMapping("/{kursId}/delete")
-    @PreAuthorize("@kursRepository.findById(#kursId).get().getKursLeiter().getEmail() == authentication.name")
+    @PreAuthorize("hasRole('ROLE_ADMIN') or @kursRepository.findById(#kursId).get().getKursLeiter().getEmail() == authentication.name")
     public String deleteKurs(@PathVariable Long kursId) {
         kursRepository.deleteById(kursId);
         return "redirect:/kurse/alle-kurse";
     }
 
     @PostMapping("/{kursId}/edit")
-    @PreAuthorize("@kursRepository.findById(#kursId).get().getKursLeiter().getEmail() == authentication.name")
-    public String updateKurs(@PathVariable Long kursId, @ModelAttribute("kursForm") @Valid KursForm kursForm, BindingResult bindingResult) {
+    @PreAuthorize("@kursRepository.findById(#kursId).get().getKursLeiter().getEmail() == authentication.name or hasRole('ROLE_ADMIN')")
+    public String updateKurs(@PathVariable Long kursId, @ModelAttribute("kursForm") @Valid KursForm kursForm, BindingResult bindingResult, @AuthenticationPrincipal String email) {
         if (bindingResult.hasErrors()) {
             return "edit-kurs";
         }
+
+        UserProfile currentUser = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         Kurs kurs = kursRepository.findById(kursId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
@@ -135,6 +150,12 @@ public class KursController {
         kurs.setTitel(kursForm.titel());
         kurs.setBeschreibung(kursForm.beschreibung());
         kurs.setModul(modul);
+
+        if (currentUser.getRole() == UserRole.ROLE_ADMIN) {
+            UserProfile kursLeiter = userProfileRepository.findById(kursForm.kursLeiterId())
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Kursleiter not found"));
+            kurs.setKursLeiter(kursLeiter);
+        }
 
         kursRepository.save(kurs);
 

@@ -1,5 +1,6 @@
 package com.lernplatform.controller.modul;
 
+import com.lernplatform.model.dto.ModulForm;
 import com.lernplatform.model.modul.Modul;
 import com.lernplatform.repository.ModulRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/module")
@@ -34,25 +36,32 @@ public class ModulPageController {
 
     @GetMapping("/{modulId}")
     public String showModulDetails(@PathVariable Long modulId, Model model) {
-        Modul modul = modulRepository.findById(modulId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        model.addAttribute("modul", modul);
+        Optional<Modul> modulOptional = modulRepository.findById(modulId);
+        if (modulOptional.isEmpty()) {
+            return "modul-not-found";
+        }
+        model.addAttribute("modul", modulOptional.get());
         return "modul-details";
     }
 
     @GetMapping("/create")
-    @PreAuthorize("hasRole('ROLE_DOZENT')")
+    @PreAuthorize("hasAnyRole('ROLE_DOZENT', 'ROLE_ADMIN')")
     public String showCreateModulForm(Model model) {
-        model.addAttribute("modul", new Modul());
+        model.addAttribute("modulForm", new ModulForm("", ""));
         return "create-modul";
     }
 
     @GetMapping("/{modulId}/edit")
-    @PreAuthorize("hasRole('ROLE_DOZENT')")
+    @PreAuthorize("hasAnyRole('ROLE_DOZENT', 'ROLE_ADMIN')")
     public String showEditModulForm(@PathVariable Long modulId, Model model) {
-        Modul modul = modulRepository.findById(modulId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        model.addAttribute("modul", modul);
+        Optional<Modul> modulOptional = modulRepository.findById(modulId);
+        if (modulOptional.isEmpty()) {
+            return "modul-not-found";
+        }
+        Modul modul = modulOptional.get();
+        ModulForm modulForm = new ModulForm(modul.getTitel(), modul.getBeschreibung());
+        model.addAttribute("modulForm", modulForm);
+        model.addAttribute("modulId", modulId);
         return "edit-modul";
     }
 }

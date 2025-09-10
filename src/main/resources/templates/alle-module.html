@@ -8,35 +8,38 @@
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 
-<div class="container">
-    <h1>Alle Module</h1>
+<div class="col-view-wrapper">
+    <div class="container">
+        <h1>Alle Module</h1>
 
-    <div class="course-list">
-        <div class="course-card" th:each="modul : ${module}">
-            <div class="kurs-card-header">
-                <div class="kurs-card-header-title">
-                    <a th:href="@{/module/{modulId}(modulId=${modul.id})}">
-                        <h2 th:text="${modul.titel}">Modul Titel</h2>
-                    </a>
-                    <p th:text="${modul.beschreibung}">Modul Beschreibung</p>
-                </div>
+        <div class="course-list">
+            <div class="course-card" th:each="modul : ${module}">
+                <div class="kurs-card-header">
+                    <div class="kurs-card-header-title">
+                        <a th:href="@{/module/{modulId}(modulId=${modul.id})}">
+                            <h2 th:text="${modul.titel}">Modul Titel</h2>
+                        </a>
+                        <p th:text="${modul.beschreibung}">Modul Beschreibung</p>
+                    </div>
 
-                <div sec:authorize="hasRole('ROLE_DOZENT')"
-                     class="kurs-card-header-actions">
-                    <a th:href="@{/module/{modulId}/edit(modulId=${modul.id})}">
-                        <button>Edit</button>
-                    </a>
-                    <form th:action="@{/module/{modulId}/delete(modulId=${modul.id})}" method="post">
-                        <button type="submit">Delete</button>
-                    </form>
+                    <div sec:authorize="hasAnyRole('ROLE_DOZENT', 'ROLE_ADMIN')"
+                         class="kurs-card-header-actions">
+                        <a th:href="@{/module/{modulId}/edit(modulId=${modul.id})}">
+                            <button>Edit</button>
+                        </a>
+                        <form th:action="@{/module/{modulId}/delete(modulId=${modul.id})}" method="post">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div sec:authorize="hasRole('ROLE_DOZENT')">
+    </div>
+    <div sec:authorize="hasRole('ROLE_DOZENT') or hasRole('ROLE_ADMIN')" class="side-info">
         <a href="/module/create" class="button">Neues Modul erstellen</a>
     </div>
 </div>
+
 </body>
 </html>

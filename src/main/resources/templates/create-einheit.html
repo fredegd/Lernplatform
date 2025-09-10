@@ -19,8 +19,8 @@
             <label for="einheitInhalt">Inhalt:</label>
             <textarea id="einheitInhalt" th:field="*{einheitInhalt}" required></textarea>
         </div>
-        <div>
-            <a th:href="@{/kurse/alle-kurse}" class="btn-secondary">Abbrechen</a>
+        <div class="wrapper">
+            <a th:href="@{/kurse/alle-kurse}" class="button">Abbrechen</a>
             <button type="submit">Einheit erstellen</button>
         </div>
     </form>

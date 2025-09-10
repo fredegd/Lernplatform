@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Kurs erstellen</title>
@@ -26,7 +26,20 @@
                 <option th:each="modul : ${module}" th:value="${modul.id}" th:text="${modul.titel}"></option>
             </select>
         </div>
-        <button type="submit">Kurs erstellen</button>
+        <div th:if="${currentUserRole == 'ROLE_ADMIN'}">
+            <label for="kursLeiter">Kursleiter:</label>
+            <select id="kursLeiter" th:field="*{kursLeiterId}" required>
+                <option value="">-- Bitte Kursleiter auswählen --</option>
+                <option th:each="dozent : ${dozenten}" th:value="${dozent.id}" th:text="${dozent.vorname + ' ' + dozent.nachname}"></option>
+            </select>
+        </div>
+
+
+
+        <div class="wrapper">
+            <a th:href="@{/kurse/alle-kurse}" class="button">Abbrechen</a>
+            <button type="submit">Kurs erstellen</button>
+        </div>
     </form>
 </div>
 </body>

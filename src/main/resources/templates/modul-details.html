@@ -8,27 +8,40 @@
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 
-<div class="container">
-    <h1 th:text="${modul.titel}">Modul Titel</h1>
-    <p th:text="${modul.beschreibung}">Beschreibung</p>
+<div class="col-view-wrapper">
+    <div class="container">
+        <div class="kurs-detail-title">
+            <h1>
+                <span>Modul: </span>
+                <span th:text="${modul.titel}">Modul Titel</span>
+            </h1>
+            <p th:text="${modul.beschreibung}">Beschreibung</p>
+        </div>
 
-    <h2>Kurse in diesem Modul</h2>
-    <div th:if="${modul.kurse.isEmpty()}">
-        <p>In diesem Modul gibt es keine Kurse.</p>
-    </div>
-    <div th:unless="${modul.kurse.isEmpty()}">
-        <ul>
-            <li th:each="kurs : ${modul.kurse}">
-                <a th:href="@{/kurse/details/{kursId}(kursId=${kurs.id})}" th:text="${kurs.titel}">Kurs Titel</a>
-            </li>
-        </ul>
+        <h2>Kurse in diesem Modul</h2>
+        <div th:if="${modul.kurse.isEmpty()}">
+            <p>In diesem Modul gibt es keine Kurse.</p>
+            <div sec:authorize="hasAnyRole('ROLE_DOZENT', 'ROLE_ADMIN')">
+                <a th:href="@{/kurse/create?modulId={modulId}(modulId=${modul.id})}" class="button">Neuen Kurs erstellen</a>
+            </div>
+        </div>
+        <div th:unless="${modul.kurse.isEmpty()}">
+            <ul>
+                <li th:each="kurs : ${modul.kurse}">
+                    <a th:href="@{/kurse/details/{kursId}(kursId=${kurs.id})}" th:text="${kurs.titel}">Kurs Titel</a>
+                </li>
+            </ul>
+        </div>
     </div>
 
-    <div sec:authorize="hasRole('ROLE_DOZENT')">
-        <a th:href="@{/module/{modulId}/edit(modulId=${modul.id})}" class="button">Modul bearbeiten</a>
-        <form th:action="@{/module/{modulId}/delete(modulId=${modul.id})}" method="post" style="display:inline;">
-            <button type="submit" class="button delete-button">Modul löschen</button>
-        </form>
+    <div class="side-info">
+        <div sec:authorize="hasAnyRole('ROLE_DOZENT', 'ROLE_ADMIN')" class="container">
+            <a th:href="@{/module/{modulId}/edit(modulId=${modul.id})}" class="button">Modul bearbeiten</a>
+            <form th:action="@{/module/{modulId}/delete(modulId=${modul.id})}" method="post" style="display:inline;"
+                  onsubmit="return confirm('Sind Sie sicher, dass Sie diesen Modul löschen möchten?');">
+                <button type="submit" class="button delete-button">Modul löschen</button>
+            </form>
+        </div>
     </div>
 </div>
 </body>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kurs nicht gefunden</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container">
+    <h1>Kurs nicht gefunden</h1>
+    <p>Der von Ihnen gesuchte Kurs konnte nicht gefunden werden.</p>
+    <a th:href="@{/kurse/alle-kurse}" class="button">Zurück zur Kursliste</a>
+</div>
+</body>
+</html>

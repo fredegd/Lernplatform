@@ -7,63 +7,63 @@
 </head>
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
+<div class="col-view-wrapper">
+    <div class="container">
+        <h1>Meine Kurse</h1>
+        <div class="course-list">
+            <div class="course-card" th:each="kurs : ${kurse}">
 
-<div class="container">
-    <h1>Meine Kurse</h1>
+                <div class="kurs-card-header">
 
-    <div class="course-list">
-        <div class="course-card" th:each="kurs : ${kurse}">
+                    <div class="kurs-card-header-title">
+                        <a th:href="@{/kurse/details/{kursId}(kursId=${kurs.id})}">
+                            <h2 th:text="${kurs.titel}">Kurs Titel</h2>
+                        </a>
+                        <p th:text="${kurs.beschreibung}">Kurs Beschreibung</p>
+                    </div>
 
-            <div class="kurs-card-header">
+                    <div sec:authorize="hasRole('ROLE_DOZENT') and authentication.name == #vars.kurs.kursLeiter.email"
+                         class="kurs-card-header-actions">
 
-                <div class="kurs-card-header-title">
-                    <a th:href="@{/kurse/details/{kursId}(kursId=${kurs.id})}">
-                        <h2 th:text="${kurs.titel}">Kurs Titel</h2>
-                    </a>
-                    <p th:text="${kurs.beschreibung}">Kurs Beschreibung</p>
-                </div>
-
-                <div sec:authorize="hasRole('ROLE_DOZENT') and authentication.name == #vars.kurs.kursLeiter.email"
-                     class="kurs-card-header-actions">
-
-                    <a th:href="@{/kurse/{kursId}/edit(kursId=${kurs.id})}">
-                        <button>Edit</button>
-                    </a>
-                    <form th:action="@{/kurse/{kursId}/delete(kursId=${kurs.id})}" method="post">
-                        <button type="submit">Delete</button>
-                    </form>
-                </div>
-            </div>
-
-
-            <div sec:authorize="hasRole('ROLE_DOZENT') and authentication.name == #vars.kurs.kursLeiter.email">
-                <h3>Teilnehmende:</h3>
-                <ul>
-                    <li th:each="teilnehmer : ${kurs.teilnehmende}">
-                        <span th:text="${teilnehmer.vorname} + ' ' + ${teilnehmer.nachname}"></span>
-                        <form th:action="@{/kurse/{kursId}/remove/{userId}(kursId=${kurs.id}, userId=${teilnehmer.id})}"
-                              method="post">
-                            <button type="submit">Entfernen</button>
+                        <a th:href="@{/kurse/{kursId}/edit(kursId=${kurs.id})}">
+                            <button>Edit</button>
+                        </a>
+                        <form th:action="@{/kurse/{kursId}/delete(kursId=${kurs.id})}" method="post">
+                            <button type="submit">Delete</button>
                         </form>
-                    </li>
-                </ul>
-            </div>
+                    </div>
+                </div>
 
-            <div sec:authorize="hasRole('ROLE_STUDENT')">
-                <form th:action="@{/kurse/{kursId}/anmelden(kursId=${kurs.id})}" method="post">
-                    <button type="submit" th:if="${!kurs.teilnehmende.contains(user)}">Einschreiben</button>
-                </form>
-                <div th:if="${kurs.teilnehmende.contains(user)}">
-                    Du bist zu diesem Kurs eingeschrieben.
-                    <form th:action="@{/kurse/{kursId}/abmelden(kursId=${kurs.id})}" method="post">
-                        <button type="submit">Ausschreiben</button>
+
+                <div sec:authorize="hasRole('ROLE_DOZENT') and authentication.name == #vars.kurs.kursLeiter.email">
+                    <h3>Teilnehmende:</h3>
+                    <ul>
+                        <li th:each="teilnehmer : ${kurs.teilnehmende}">
+                            <span th:text="${teilnehmer.vorname} + ' ' + ${teilnehmer.nachname}"></span>
+                            <form th:action="@{/kurse/{kursId}/remove/{userId}(kursId=${kurs.id}, userId=${teilnehmer.id})}"
+                                  method="post"          onsubmit="return confirm('Sind Sie sicher, dass Sie diesen Teilnehmer entfernen möchten?');">
+                                <button type="submit">Entfernen</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+
+                <div sec:authorize="hasRole('ROLE_STUDENT')">
+                    <form th:action="@{/kurse/{kursId}/anmelden(kursId=${kurs.id})}" method="post">
+                        <button type="submit" th:if="${!kurs.teilnehmende.contains(user)}">Anmelden</button>
                     </form>
                 </div>
+
+
             </div>
-
-
         </div>
     </div>
+    <div sec:authorize="hasRole('ROLE_DOZENT') or hasRole('ROLE_ADMIN')" class="side-info">
+        <a th:href="@{/kurse/create}" class="button">
+            Neuen Kurs erstellen
+        </a>
+    </div>
+
 </div>
 </body>
 </html>

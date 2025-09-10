@@ -27,6 +27,9 @@ public class UserProfile {
     private UserRole role;
     private LocalDate registrationDate = LocalDate.now();
 
+    @Column(nullable = false)
+    private String password;
+
     @ManyToMany
     @JoinTable(
             name = "anmeldung",
@@ -34,16 +37,14 @@ public class UserProfile {
             inverseJoinColumns = @JoinColumn(name = "kurs_id"))
     private Set<Kurs> enrolledKurse = new HashSet<>();
 
-    @Column(nullable = false)
-    private String password;
 
-    public UserProfile() {}
 
     public UserProfile(String vorname, String nachname, String email, String password, UserRole role) {
         this.setVorname(vorname);
         this.setNachname(nachname);
         this.setEmail(email);
-        this.setPassword(password);
         this.setRole(role);
+        this.setPassword(password);
     }
+    public UserProfile() {}
 }

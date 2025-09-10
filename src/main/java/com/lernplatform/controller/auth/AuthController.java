@@ -37,9 +37,9 @@ public class AuthController {
     public String login(@ModelAttribute LogInRequest dto, HttpServletRequest request) {
         try {
             this.authService.login(dto, request);
-            return "redirect:/nutzerprofil";
+            return "redirect:/";
         } catch (IllegalArgumentException e) {
-            return "redirect:/signup_error";
+            return "redirect:/signin_error";
         }
     }
 

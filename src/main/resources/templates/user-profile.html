@@ -7,35 +7,34 @@
 </head>
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
+<div class="col-view-wrapper">
+    <div class="container">
+        <h1>User Profile</h1>
+        <div>
+            <p><strong>Vorname:</strong> <span th:text="${user.vorname}"></span></p>
+            <p><strong>Nachname:</strong> <span th:text="${user.nachname}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+            <p><strong>Rolle:</strong> <span th:text="${user.role}"></span></p>
 
-<div class="container">
-    <h1>User Profile</h1>
-    <div>
-        <p><strong>Vorname:</strong> <span th:text="${user.vorname}"></span></p>
-        <p><strong>Nachname:</strong> <span th:text="${user.nachname}"></span></p>
-        <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+        </div>
     </div>
 
-    <div sec:authorize="hasRole('ROLE_STUDENT')" class="container">
-    <h2>Aktionen:</h2>
-        <a href="/kurse/meine-kurse" class="button">Meine Kurse anzeigen</a>
-    </div>
-
-    <div sec:authorize="hasRole('ROLE_DOZENT')" class="container">
+    <div class="side-info">
         <h2>Aktionen:</h2>
-        <a href="/kurse/meine-kurse" class="button">Meine Kurse anzeigen</a>
-        <a href="/module/create" class="button">Neues Modul erstellen</a>
-        <a href="/kurse/create" class="button">Neuen Kurs erstellen</a>
+        <div sec:authorize="hasRole('ROLE_STUDENT')" class="container">
+            <a href="/kurse/meine-kurse" class="button">Meine Kurse anzeigen</a>
+        </div>
+        <div sec:authorize="hasRole('ROLE_DOZENT')" class="container">
+            <a href="/kurse/meine-kurse" class="button">Meine Kurse anzeigen</a>
+            <a href="/module/create" class="button">Neues Modul erstellen</a>
+            <a href="/kurse/create" class="button">Neuen Kurs erstellen</a>
+        </div>
+        <div sec:authorize="hasRole('ROLE_ADMIN')" class="container">
+            <a href="/module/create" class="button">Neues Modul erstellen</a>
+            <a href="/kurse/create" class="button">Neuen Kurs erstellen</a>
+        </div>
     </div>
 
-    <div sec:authorize="hasRole('ROLE_ADMIN')" class="container">
-        <h2>Aktionen für Administratoren:</h2>
-        <a href="/" class="button">Alle Dozenten</a>
-        <a href="/" class="button">Alle Studenten</a>
-<br>
-        <a href="/module/create" class="button">Neues Modul erstellen</a>
-        <a href="/kurse/create" class="button">Neuen Kurs erstellen</a>
-    </div>
 </div>
 </body>
 </html>

@@ -10,9 +10,9 @@
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 
-<div class="container">
+<div class="auth-card">
     <h1>Register</h1>
-    <form th:action="@{/auth/register}" method="post" >
+    <form th:action="@{/auth/register}" method="post" class ="auth-form" >
         <div>
             <label for="vorname">Vorname:</label>
             <input type="text" id="vorname" name="vorname"  required>
@@ -43,6 +43,7 @@
         </div>
         <button type="submit">Register</button>
     </form>
+    <p>Bereits Registriert?  <a href="/login">Logge dich ein!</a></p>
 </div>
 </body>
 </html>

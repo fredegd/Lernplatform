@@ -4,15 +4,29 @@ body {
     flex-direction: column;
     align-items: center;
     margin: 0;
+}
 
+a {
+    color: black;
+    text-decoration: none !important;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+
+    &&:hover {
+        text-decoration: underline !important;
+        color: blueviolet;
+    }
 }
 
 header {
     width: 100%;
     display: flex;
+    background-color: lightgrey;
     justify-content: center;
     align-items: center;
 }
+
 .navbar {
     padding: 10px;
     width: 100%;
@@ -34,6 +48,68 @@ header {
     list-style: none;
 }
 
+textarea {
+    resize: vertical;
+    min-height: 5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 100%;
+}
+
+input[type="text"], input[type="password"], input[type="email"], textarea {
+    width: 100%;
+    height: 1.8rem;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.button, button, a.button, .nav-button{
+    max-width: 12rem;
+    min-width: 4rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: lightgrey;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 8px;
+    text-decoration: none !important;
+    color: black;
+    font-size: 1rem;
+    transition: transform 0.2s, background-color 0.2s;
+    &&:hover {
+        background-color: #e3e3e3;
+        text-decoration: none !important;
+        color:blueviolet;
+    }
+}
+
+
+.auth-card {
+    max-width: 400px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.auth-form, form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.auth-form label {
+    max-width: 6rem;
+    text-align: right;
+}
+
+.auth-form button {
+    max-width: 6rem;
+    height: 1.8rem;
+}
 
 main {
     padding: 20px;
@@ -42,11 +118,46 @@ main {
     gap: 20px;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    max-width: 900px;
 }
 
+.hero {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.main-image img {
+    max-width: 200px;
+    height: auto;
+}
+
+.wrapper{
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.col-view-wrapper {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.side-info {
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1rem;
+}
 
 .container {
-    max-width: 900px;
+    max-width: 600px;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -67,6 +178,7 @@ main {
     padding: 16px;
     margin-bottom: 16px;
     background-color: #f9f9f9;
+    width: 100%;
 }
 
 .kurs-card-header {
@@ -86,3 +198,11 @@ main {
     gap: 10px;
 }
 
+
+.einheit-card{
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 16px;
+    background-color: #f9f9f9;
+}

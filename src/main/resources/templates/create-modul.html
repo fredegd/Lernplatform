@@ -10,16 +10,21 @@
 
 <div class="container">
     <h1>Modul erstellen</h1>
-    <form th:action="@{/module/create}" method="post" th:object="${modul}">
+    <form th:action="@{/module/create}" method="post" th:object="${modulForm}">
         <div>
             <label for="titel">Titel:</label>
             <input type="text" id="titel" th:field="*{titel}" required>
+            <div th:if="${#fields.hasErrors('titel')}" th:errors="*{titel}" class="error"></div>
         </div>
         <div>
             <label for="beschreibung">Beschreibung:</label>
             <textarea id="beschreibung" th:field="*{beschreibung}" required></textarea>
+            <div th:if="${#fields.hasErrors('beschreibung')}" th:errors="*{beschreibung}" class="error"></div>
         </div>
-        <button type="submit">Modul erstellen</button>
+        <div class="wrapper">
+            <a th:href="@{/kurse/alle-kurse}" class="button">Abbrechen</a>
+            <button type="submit">Modul erstellen</button>
+        </div>
     </form>
 </div>
 </body>

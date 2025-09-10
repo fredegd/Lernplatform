@@ -9,9 +9,9 @@
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 
-<div class="container">
+<div class="auth-card">
     <h1>Login</h1>
-    <form th:action="@{/auth/login}" method="post" class ="login-card">
+    <form th:action="@{/auth/login}" method="post" class ="auth-form">
         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
 
         <div>
@@ -27,7 +27,7 @@
             <p style="color:red;">Invalid username or password.</p>
         </div>
     </form>
-    <p><a href="/register">Noch keinen Account? Hier registrieren!</a></p>
+    <p>Noch keinen Account?  <a href="/register">Registrieren!</a></p>
 </div>
 </body>
 </html>

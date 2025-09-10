@@ -28,7 +28,7 @@ public class SecurityConfig {
                         .requestMatchers("/kurse/meine-kurse").authenticated() // Meine Kurse für alle authentifizierten Rollen
                         .requestMatchers("/nutzerprofil").authenticated() // Nutzerprofil für alle eingeloggten Benutzer
                         .requestMatchers(
-                                "/register", "/login", "/signup_error",
+                                "/register", "/login", "/signup_error", "/signin_error",
                                 "/auth/register", "/auth/login",
                                 "*.css", "/kurse/alle-kurse",
                                 "/h2-console/**", "/").permitAll()
