@@ -72,11 +72,9 @@ public class EinheitController {
         // Nur der Kursleiter oder Admin darf Einheiten erstellen
         if (!kurs.getKursLeiter().getId().equals(user.getId())
                 && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_ADMIN)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
 
-//        if (bindingResult.hasErrors()) {
-//            return "create-einheit";
-//        }
 
         Einheit einheit = new Einheit();
         einheit.setTitel(dto.titel());
