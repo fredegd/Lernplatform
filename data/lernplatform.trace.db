@@ -1685,3 +1685,211 @@ java.sql.SQLClientInfoException: Client info name 'ApplicationName' not supporte
 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-10 09:41:03.654056+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:41:03.658114+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:46:12.431611+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:46:12.432750+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:47:45.364136+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:47:45.366809+02:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:48:30.728348+02:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:48:30.729523+02:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:49:22.127099+02:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:49:22.128657+02:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:50:46.861508+02:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:50:46.862563+02:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:52:13.454877+02:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:52:13.456118+02:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:53:01.617797+02:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:53:01.618673+02:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:53:32.894155+02:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:53:32.895056+02:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:54:03.335735+02:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:54:03.336665+02:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:55:02.004833+02:00 jdbc[113]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:55:02.005658+02:00 jdbc[113]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:55:15.922316+02:00 jdbc[123]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:55:15.922885+02:00 jdbc[123]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:55:52.051162+02:00 jdbc[133]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:55:52.051754+02:00 jdbc[133]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:56:16.028016+02:00 jdbc[143]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:56:16.028921+02:00 jdbc[143]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:56:38.077681+02:00 jdbc[153]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:56:38.078264+02:00 jdbc[153]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:56:42.872597+02:00 jdbc[163]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:56:42.873280+02:00 jdbc[163]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:57:35.096965+02:00 jdbc[173]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:57:35.097633+02:00 jdbc[173]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:58:37.420659+02:00 jdbc[183]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:58:37.421620+02:00 jdbc[183]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:59:57.000169+02:00 jdbc[193]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 09:59:57.000783+02:00 jdbc[193]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:00:55.294283+02:00 jdbc[203]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:00:55.294749+02:00 jdbc[203]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:07:34.554200+02:00 jdbc[213]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:07:34.554952+02:00 jdbc[213]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:14:59.694719+02:00 jdbc[223]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:14:59.696133+02:00 jdbc[223]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:15:43.846588+02:00 jdbc[233]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:15:43.847234+02:00 jdbc[233]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:16:18.894768+02:00 jdbc[243]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:16:18.895412+02:00 jdbc[243]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:16:56.215793+02:00 jdbc[253]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:16:56.216619+02:00 jdbc[253]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:17:27.418477+02:00 jdbc[263]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-10 10:17:27.419394+02:00 jdbc[263]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]

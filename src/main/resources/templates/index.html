@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Lernplattform</title>
@@ -8,19 +8,32 @@
 <body>
 <div th:replace="~{fragments/header :: header}"></div>
 
-    <div class="container" sec:authorize="isAuthenticated()">
-        <h1>Willkommen auf der Lernplattform  <span th:text="${currentUser.vorname}"></span>!</h1>
-        <p>
-         <a href="/nutzerprofil">Hier geht es zu deinem Profil</a>
-        </p>
-        <p>
-         oder <a href="/kurse/alle-kurse">Wähle einen Kurs aus</a> </p>
+<main>
+    <div class="main-image">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/IU_International_Hochschule_Logo_2021_inglese.png"
+             alt="IU Logo"
+             class="iu-logo" />
     </div>
-
-    <div sec:authorize="!isAuthenticated()">
-        <h1>Willkommen auf der IU Lernplattform!</h1>
-        <p><a href="/login">Logge dich ein</a> um loszulegen.</p>
-    </div>
+<div sec:authorize="!isAuthenticated()">
+    <h1>Willkommen auf der IU Lernplattform!</h1>
+    <p><a href="/login">Logge dich ein</a> um loszulegen.</p>
 </div>
+<div class="container" sec:authorize="isAuthenticated()">
+    <h1>Willkommen auf der Lernplattform <span th:text="${currentUser.vorname}"></span>!</h1>
+    <p>
+        <span>
+            Hier geht es zu
+        </span>
+        <a href="/nutzerprofil">deinem Profil</a>
+    </p>
+    <p>
+        <span> oder </span>
+        <a href="/kurse/alle-kurse">Wähle einen Kurs</a>
+        <span> aus</span>
+    </p>
+</div>
+</main>
+
+
 </body>
 </html>

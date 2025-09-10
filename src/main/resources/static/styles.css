@@ -1,25 +1,57 @@
 
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
 
-
-.navbar{
-    padding: 10px;
 }
 
-.nav-ul{
+header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.navbar {
+    padding: 10px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.nav-ul {
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-.nav-ul>li{
+.nav-ul > li {
     margin-right: 20px;
     list-style: none;
 }
 
 
+main {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
 
 .module-card {
     border: 1px solid #ccc;
@@ -29,7 +61,7 @@
     background-color: #f9f9f9;
 }
 
-.course-card{
+.course-card {
     border: 1px solid #ccc;
     border-radius: 8px;
     padding: 16px;
@@ -37,19 +69,19 @@
     background-color: #f9f9f9;
 }
 
-.kurs-card-header{
+.kurs-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
 }
 
-.kurs-card-header-actions{
+.kurs-card-header-actions {
     display: flex;
     gap: 10px;
 }
 
-.kurs-actions{
+.kurs-actions {
     display: flex;
     gap: 10px;
 }
