@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Konflikt - Löschen nicht möglich</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="error-container">
+            <h1>Aktion kann nicht durchgeführt werden</h1>
+            <div class="alert alert-danger">
+                <p th:text="${message}">Das Modul kann nicht gelöscht werden, da noch Kurse damit verknüpft sind.</p>
+            </div>
+            <div class="button-container">
+                <a th:href="${redirectUrl}" class="btn btn-primary">Zurück zur Übersicht</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

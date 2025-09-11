@@ -21,6 +21,7 @@
                                       th:text="${kurs.modul.titel}">Modul Titel</a></p>
         <p><strong>Kursleiter:</strong> <span th:text="${kurs.kursLeiter.vorname} + ' ' + ${kurs.kursLeiter.nachname}">Kursleiter</span>
         </p>
+        <p><strong>Kontakt:</strong> <a th:href="'mailto:' + ${kurs.kursLeiter.email}" th:text="${kurs.kursLeiter.email}"></a></p>
         <div class="einheit-list">
             <h3>Lerneinheiten:</h3>
             <div class="einheit-card" th:each="einheit : ${kurs.einheiten}">

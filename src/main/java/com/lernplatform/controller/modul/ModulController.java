@@ -7,6 +7,7 @@ import com.lernplatform.repository.ModulRepository;
 import com.lernplatform.repository.UserProfileRepository;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -21,6 +22,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 
+@Slf4j
 @Controller
 @RequestMapping("/module")
 public class ModulController {
@@ -40,7 +42,9 @@ public class ModulController {
     public String createModul(@ModelAttribute("modulForm") @Valid ModulForm modulForm,
                               BindingResult bindingResult,
                               @AuthenticationPrincipal String email) {
+        log.info("Modul-Erstellung gestartet durch Benutzer: {}", email);
         if (bindingResult.hasErrors()) {
+            log.warn("Fehler beim Erstellen des Moduls: {}", bindingResult.getAllErrors());
             return "create-modul";
         }
 
@@ -53,7 +57,8 @@ public class ModulController {
         modul.setCreatedAt(LocalDateTime.now());
         modul.setOwner(user);
 
-        modulRepository.save(modul);
+        this.modulRepository.save(modul);
+        log.info("Modul '{}' erfolgreich erstellt von {}", modul.getTitel(), email);
 
         return "redirect:/module/alle-module";
     }
@@ -63,17 +68,23 @@ public class ModulController {
     public String updateModul(@PathVariable Long modulId,
                               @ModelAttribute("modulForm") @Valid ModulForm modulForm,
                               BindingResult bindingResult) {
+        log.info("Modul-Bearbeitung gestartet für Modul-ID: {}", modulId);
         if (bindingResult.hasErrors()) {
+            log.warn("Fehler beim Bearbeiten des Moduls {}: {}", modulId, bindingResult.getAllErrors());
             return "edit-modul";
         }
 
         Modul modul = modulRepository.findById(modulId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> {
+                    log.error("Modul mit ID {} nicht gefunden für Bearbeitung.", modulId);
+                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
+                });
 
         modul.setTitel(modulForm.titel());
         modul.setBeschreibung(modulForm.beschreibung());
 
         modulRepository.save(modul);
+        log.info("Modul '{}' (ID: {}) erfolgreich bearbeitet.", modul.getTitel(), modulId);
 
         return "redirect:/module/alle-module";
     }
@@ -82,16 +93,22 @@ public class ModulController {
     @Transactional
     @PreAuthorize("hasRole('ROLE_ADMIN') or @modulRepository.existsByIdAndOwner_Email(#modulId, authentication.name)")
     public String deleteModul(@PathVariable Long modulId) {
+        log.info("Modul-Löschung gestartet für Modul-ID: {}", modulId);
         Modul modul = modulRepository.findById(modulId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> {
+                    log.error("Modul mit ID {} nicht gefunden für Löschung.", modulId);
+                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
+                });
 
         // Prüfe ob noch Kurse mit diesem Modul verknüpft sind
         if (!modul.getKurse().isEmpty()) {
+            log.warn("Modul {} kann nicht gelöscht werden, da noch Kurse verknüpft sind.", modulId);
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                 "Modul kann nicht gelöscht werden, da noch Kurse damit verknüpft sind");
         }
 
         modulRepository.deleteById(modulId);
+        log.info("Modul '{}' (ID: {}) erfolgreich gelöscht.", modul.getTitel(), modulId);
         return "redirect:/module/alle-module";
     }
 }
