@@ -135,3 +135,19 @@ create global temporary table HTE_einheit(rn_ integer not null, created_at times
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
 Table "HTE_KURS" already exists; SQL statement:
 create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-11 05:56:38.648514+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-11 05:56:38.651350+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-11 05:58:34.871481+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_EINHEIT" besteht bereits
+Table "HTE_EINHEIT" already exists; SQL statement:
+create global temporary table HTE_einheit(rn_ integer not null, created_at timestamp(6), id bigint, kurs_id bigint, einheit_inhalt varchar(255), titel varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-09-11 05:58:34.873656+02:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_KURS" besteht bereits
+Table "HTE_KURS" already exists; SQL statement:
+create global temporary table HTE_kurs(rn_ integer not null, created_at timestamp(6), id bigint, kurs_leiter_id bigint, modul_id bigint, titel varchar(128), beschreibung varchar(512), primary key (rn_)) TRANSACTIONAL [42101-232]
