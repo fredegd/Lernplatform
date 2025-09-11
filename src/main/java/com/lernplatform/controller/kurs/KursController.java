@@ -121,7 +121,7 @@ public class KursController {
         user.getEnrolledKurse().remove(kurs);
         kursRepository.save(kurs);
 
-        return "redirect:/kurse/alle-kurse";
+        return "redirect:/kurse/meine-kurse";
     }
 
     @PostMapping("/{kursId}/delete")
