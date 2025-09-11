@@ -12,23 +12,15 @@
 
     <div class="hero">
 
-        <div class="main-image">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/IU_International_Hochschule_Logo_2021_inglese.png"
-                 alt="IU Logo"
-                 class="iu-logo"/>
-        </div>
+
         <div sec:authorize="!isAuthenticated()" class="container">
-            <h1>Willkommen auf der IU Lernplattform!</h1>
-            <p><a href="/login">Logge dich ein</a> um loszulegen.</p>
+            <h1>Willkommen auf der Lernplattform der IU</h1>
+
+            <p><a href="/login"> <strong> Logge dich ein </strong>  </a> um loszulegen.</p>
         </div>
         <div class="container" sec:authorize="isAuthenticated()">
-            <h1>Willkommen auf der Lernplattform <span th:text="${currentUser.vorname}"></span>!</h1>
-            <p>
-        <span>
-            Hier geht es zu
-        </span>
-                <a href="/nutzerprofil">deinem Profil</a>
-            </p>
+            <h1>Hallo <span th:text="${currentUser.vorname}"></span>, Willkommen auf der Lernplattform der IU!</h1>
+            <p><span> Hier geht es zu</span> <a href="/nutzerprofil"><strong>deinem Profil  </strong></a></p>
             <p sec:authorize="hasRole('STUDENT')">
                 <span> oder </span>
                 <a href="/kurse/alle-kurse">Wähle einen Kurs</a>

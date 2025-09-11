@@ -46,8 +46,9 @@ public class EinheitController {
         UserProfile user = userProfileRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
-        // Nur der Kursleiter darf Einheiten erstellen
-        if (!kurs.getKursLeiter().getId().equals(user.getId())) {
+        // Nur der Kursleiter oder Admin darf das Erstellungsformular sehen
+        if (!kurs.getKursLeiter().getId().equals(user.getId())
+                && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_ADMIN)) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
 
@@ -88,3 +89,4 @@ public class EinheitController {
         return "redirect:/kurse/details/" + kursId;
     }
 }
+

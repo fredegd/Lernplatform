@@ -16,8 +16,11 @@
             <div class="course-card" th:each="kurs : ${kurse}">
                 <div class="kurs-card-header">
                     <div class="kurs-card-header-title">
+                        <div th:if="${kurs.modul != null}" class="modul-info">
+                            <strong th:text="${kurs.modul.titel}">Modul Titel</strong>
+                        </div>
                         <a th:href="@{/kurse/details/{kursId}(kursId=${kurs.id})}" >
-                            <h2 th:text="${kurs.titel}">Kurs Titel</h2>
+                            <h3 th:text="${kurs.titel}">Kurs Titel</h3>
                         </a>
                         <p th:text="${kurs.beschreibung}">Kurs Beschreibung</p>
                     </div>
@@ -25,36 +28,27 @@
                     <div sec:authorize="hasRole('ROLE_ADMIN') or (hasRole('ROLE_DOZENT') and authentication.name == #vars.kurs.kursLeiter.email)"
                          class="kurs-card-header-actions">
 
-                        <a th:href="@{/kurse/{kursId}/edit(kursId=${kurs.id})}" >
-                            <button class="button">Edit</button>
+                        <a th:href="@{/kurse/{kursId}/edit(kursId=${kurs.id})}" class="button action-button">
+                            <img th:src="@{/icons/pencil.svg}" alt="Bearbeiten" class="icon"/>
                         </a>
 
                         <form th:action="@{/kurse/{kursId}/delete(kursId=${kurs.id})}" method="post">
-                            <button type="submit">Delete</button>
+                            <button type="submit" >
+                                <img th:src="@{/icons/trash.svg}" alt="Löschen" class="icon"/>
+                            </button>
                         </form>
                     </div>
-                </div>
-
-                <div sec:authorize="hasRole('ROLE_ADMIN') or (hasRole('ROLE_DOZENT') and authentication.name == #vars.kurs.kursLeiter.email)">
-
-                    <h3>Teilnehmende:</h3>
-                    <ul>
-                        <li th:each="teilnehmer : ${kurs.teilnehmende}">
-                            <span th:text="${teilnehmer.vorname} + ' ' + ${teilnehmer.nachname}"></span>
-                            <form th:action="@{/kurse/{kursId}/remove/{userId}(kursId=${kurs.id}, userId=${teilnehmer.id})}"
-                                  method="post" onsubmit="return confirm('Sind Sie sicher, dass Sie diesen Teilnehmer entfernen möchten?');">
-                                <button type="submit">Entfernen</button>
-                            </form>
-                        </li>
-                    </ul>
                 </div>
 
                 <div sec:authorize="hasRole('ROLE_STUDENT')">
                     <form th:action="@{/kurse/{kursId}/anmelden(kursId=${kurs.id})}" method="post">
                         <button type="submit" th:if="${!kurs.teilnehmende.contains(user)}">Anmelden</button>
                     </form>
-                    <div th:if="${kurs.teilnehmende.contains(user)}">
+                    <div th:if="${kurs.teilnehmende.contains(user)}" style="margin-top: 1rem;">
+                      <h6>
                         Du hast dich für diesen Kurs angemeldet.
+                      </h6>
+
                     </div>
                 </div>
 
@@ -64,8 +58,8 @@
 
     </div>
     <div sec:authorize="hasRole('ROLE_DOZENT') or hasRole('ROLE_ADMIN')" class="side-info">
-        <a th:href="@{/kurse/create}" class="button">
-            Neuen Kurs erstellen
+        <a href="/module/create" class="button action-button">Kurs erstellen
+            <img th:src="@{/icons/plus.svg}" alt="Hinzufügen" class="icon"/>
         </a>
     </div>
 </div>

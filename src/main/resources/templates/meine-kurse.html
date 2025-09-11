@@ -33,21 +33,6 @@
                         </form>
                     </div>
                 </div>
-
-
-                <div sec:authorize="hasRole('ROLE_DOZENT') and authentication.name == #vars.kurs.kursLeiter.email">
-                    <h3>Teilnehmende:</h3>
-                    <ul>
-                        <li th:each="teilnehmer : ${kurs.teilnehmende}">
-                            <span th:text="${teilnehmer.vorname} + ' ' + ${teilnehmer.nachname}"></span>
-                            <form th:action="@{/kurse/{kursId}/remove/{userId}(kursId=${kurs.id}, userId=${teilnehmer.id})}"
-                                  method="post"          onsubmit="return confirm('Sind Sie sicher, dass Sie diesen Teilnehmer entfernen möchten?');">
-                                <button type="submit">Entfernen</button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-
                 <div sec:authorize="hasRole('ROLE_STUDENT')">
                     <form th:action="@{/kurse/{kursId}/anmelden(kursId=${kurs.id})}" method="post">
                         <button type="submit" th:if="${!kurs.teilnehmende.contains(user)}">Anmelden</button>

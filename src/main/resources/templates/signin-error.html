@@ -8,9 +8,23 @@
 <body>
 <div class="error-container">
     <h1>Anmeldung fehlgeschlagen</h1>
-    <p class="error-message">Ungültige Anmeldedaten. Bitte überprüfen Sie Ihren Benutzernamen und Ihr Passwort.</p>
+    <div th:if="${param.reason} == 'email_not_found'">
+        <p class="error-message">Diese E-Mail-Adresse ist nicht registriert. Bitte überprüfen Sie Ihre E-Mail-Adresse oder registrieren Sie sich.</p>
+    </div>
+    <div th:if="${param.reason} == 'wrong_password'">
+        <p class="error-message">Das eingegebene Passwort ist falsch. Bitte versuchen Sie es erneut.</p>
+    </div>
+    <div th:if="${param.reason} == 'empty_fields'">
+        <p class="error-message">Bitte füllen Sie alle Felder aus.</p>
+    </div>
+    <div th:if="${param.reason} == 'unknown_error'">
+        <p class="error-message">Ein unbekannter Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.</p>
+    </div>
+    <div th:unless="${param.reason}">
+        <p class="error-message">Ungültige Anmeldedaten. Bitte überprüfen Sie Ihren Benutzernamen und Ihr Passwort.</p>
+    </div>
     <a class="back-link" href="/login">Zurück zur Anmeldung</a>
+    <a class="back-link" href="/register">Noch kein Konto? Hier registrieren</a>
 </div>
 </body>
 </html>
-

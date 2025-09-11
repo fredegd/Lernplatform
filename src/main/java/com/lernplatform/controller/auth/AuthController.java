@@ -25,21 +25,46 @@ public class AuthController {
         if (!dto.password().equals(dto.confirmPassword())) {
             return "redirect:/signup_error?reason=password_mismatch";
         }
+
+        // Validate password strength
+        if (dto.password().length() < 6) {
+            return "redirect:/signup_error?reason=password_too_short";
+        }
+
+        // Validate email format
+        if (!dto.email().contains("@")) {
+            return "redirect:/signup_error?reason=invalid_email";
+        }
+
         try {
             this.authService.register(dto);
             return "redirect:/login";
         } catch (IllegalArgumentException e) {
-            return "redirect:/signup_error";
+            if (e.getMessage().contains("already exists")) {
+                return "redirect:/signup_error?reason=email_exists";
+            }
+            return "redirect:/signup_error?reason=unknown_error";
         }
     }
 
     @PostMapping("/login")
     public String login(@ModelAttribute LogInRequest dto, HttpServletRequest request) {
+        // Basic validation
+        if (dto.email() == null || dto.email().isEmpty() ||
+            dto.password() == null || dto.password().isEmpty()) {
+            return "redirect:/signin_error?reason=empty_fields";
+        }
+
         try {
             this.authService.login(dto, request);
             return "redirect:/";
         } catch (IllegalArgumentException e) {
-            return "redirect:/signin_error";
+            if (e.getMessage().contains("Email not found")) {
+                return "redirect:/signin_error?reason=email_not_found";
+            } else if (e.getMessage().contains("Password does not match")) {
+                return "redirect:/signin_error?reason=wrong_password";
+            }
+            return "redirect:/signin_error?reason=unknown_error";
         }
     }
 

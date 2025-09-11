@@ -105,14 +105,17 @@ public class KursPageController {
 
     @GetMapping("/{kursId}/edit")
     public String showEditKursForm(@PathVariable Long kursId,
-                                   Model model, @AuthenticationPrincipal String email) {
+                                   @AuthenticationPrincipal String email,
+                                   Model model) {
+
+        UserProfile currentUser = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
         Optional<Kurs> kursOptional = kursRepository.findById(kursId);
         if (kursOptional.isEmpty()) {
             return "kurs-not-found";
         }
         Kurs kurs = kursOptional.get();
-        UserProfile currentUser = userProfileRepository.findByEmail(email)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         // Authorization check
         boolean isAdmin = currentUser.getRole() == UserRole.ROLE_ADMIN;

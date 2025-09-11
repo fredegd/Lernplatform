@@ -34,7 +34,6 @@ public class UserProfileService {
         return userProfileRepository.findAll();
     }
 
-
     public Optional<UserProfile> findById(Long id) {
         return userProfileRepository.findById(id);
     }

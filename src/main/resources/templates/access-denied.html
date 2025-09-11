@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Zugriff verweigert</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="container">
+    <div class="access-denied-content">
+        <h1>Fehler:</h1>
+        <p th:text="${message}">Sie haben keine Berechtigung, auf diese Seite zuzugreifen.</p>
+        <p>Um Kurse und Module zu erstellen, benötigen Sie eine Dozenten- oder Administrator-Berechtigung.</p>
+
+
+        <div class="navigation-links">
+            <a th:href="${redirectUrl}" class="btn btn-primary" th:text="${redirectText}">Zur Startseite</a>
+            <a href="javascript:history.back()" class="btn btn-secondary">Zurück</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

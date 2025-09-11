@@ -7,8 +7,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -33,5 +33,5 @@ public class Modul {
     private UserProfile owner;
 
     @OneToMany(mappedBy = "modul", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Kurs> kurse = new HashSet<>();
+    private List<Kurs> kurse = new ArrayList<>();
 }

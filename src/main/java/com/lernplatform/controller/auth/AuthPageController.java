@@ -16,5 +16,14 @@ public class AuthPageController {
 
     @GetMapping("/logout")
     public String showLogout() {return "logout";}
-}
 
+    @GetMapping("/signup_error")
+    public String showSignupError() {
+        return "signup-error";
+    }
+
+    @GetMapping("/signin_error")
+    public String showSigninError() {
+        return "signin-error";
+    }
+}

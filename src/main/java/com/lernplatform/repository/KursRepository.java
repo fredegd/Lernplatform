@@ -14,8 +14,10 @@ import java.util.List;
 public interface KursRepository extends JpaRepository<Kurs, Long> {
     List<Kurs>  findByKursLeiter_IdOrderByCreatedAtDesc(Long kursLeiterId);
 
-    // gib mir aus der tabelle kurse alle einheiten, deren kurs id mit
-    // der uebergebenen kurs id uebereinstimmen
+    List<Kurs> findByModulId(Long modulId);
+
+
+
     @Query(value = "SELECT k.einheiten FROM Kurs k WHERE k.id = :kursId")
     List<Einheit> findEinheitenByKursId(@Param("kursId") Long kursId);
 

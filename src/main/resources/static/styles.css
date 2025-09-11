@@ -1,9 +1,16 @@
-
 body {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: 0;
+    height: 100dvh;
+    font-family: Arial, sans-serif;
+    @-moz-document url-prefix() {
+        font-family: Arial, sans-serif;
+    }
+
+
+
 }
 
 a {
@@ -19,6 +26,28 @@ a {
     }
 }
 
+h1{
+    font-size: 2.3rem;
+}
+h2{
+    font-size: 1.8rem;
+}
+h3{
+    font-size: 1.5rem;
+}
+h4{
+    font-size: 1.2rem;
+}
+h5{
+    font-size: 1rem;
+}
+h6{
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+p{
+    font-size: 1rem;
+}
 header {
     width: 100%;
     display: flex;
@@ -31,9 +60,14 @@ header {
     padding: 10px;
     width: 100%;
     max-width: 900px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
 }
 
 .nav-ul {
+    width: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -64,12 +98,13 @@ input[type="text"], input[type="password"], input[type="email"], textarea {
 }
 
 .button, button, a.button, .nav-button{
-    max-width: 12rem;
-    min-width: 4rem;
-    width: 100%;
+    max-width: none;
+    min-width: auto;
+    width: auto;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     background-color: lightgrey;
     border: none;
     border-radius: 4px;
@@ -85,7 +120,14 @@ input[type="text"], input[type="password"], input[type="email"], textarea {
         color:blueviolet;
     }
 }
+.action-button{
+    justify-content: space-between !important;
+}
 
+.icon {
+    width: 1.2rem;
+    height: 1.2rem;
+}
 
 .auth-card {
     max-width: 400px;
@@ -120,6 +162,7 @@ main {
     justify-content: center;
     width: 100%;
     max-width: 900px;
+      height: 100dvh;
 }
 
 .hero {
@@ -127,9 +170,9 @@ main {
     margin-bottom: 20px;
 }
 
-.main-image img {
-    max-width: 200px;
-    height: auto;
+.iu-logo {
+    max-height: 2.2rem;
+    width: auto;
 }
 
 .wrapper{
@@ -153,7 +196,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding-top: 1rem;
+    padding-top: 4.5rem;
 }
 
 .container {
@@ -190,7 +233,7 @@ main {
 
 .kurs-card-header-actions {
     display: flex;
-    gap: 10px;
+    gap: 1rem;
 }
 
 .kurs-actions {
@@ -198,11 +241,51 @@ main {
     gap: 10px;
 }
 
+.einheit-list{
 
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
 .einheit-card{
     border: 1px solid #ccc;
     border-radius: 8px;
     padding: 8px;
-    margin-bottom: 16px;
     background-color: #f9f9f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.teilnehmer-list{
+    padding: 1rem;
+    list-style: none;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.teilnehmer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+}
+
+.remove-form {
+    margin: 0;
+}
+
+.remove-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.kurs-list ul{
+    display: flex;
+flex-direction: column;
+gap: 1rem;
 }

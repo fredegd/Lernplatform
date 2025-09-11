@@ -1,10 +1,15 @@
 <header th:fragment="header" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <nav class="navbar">
+        <img
+                src="https://upload.wikimedia.org/wikipedia/commons/6/67/IU_International_Hochschule_Logo_2021_inglese.png"
+                alt="IU Logo"
+                class="iu-logo"/>
         <ul class="nav-ul">
             <li><a href="/" class="nav-button">Home</a></li>
             <li sec:authorize="isAuthenticated()"><a href="/module/alle-module" class="nav-button">Module</a></li>
             <li sec:authorize="isAuthenticated()"><a href="/kurse/alle-kurse" class="nav-button">Kurse</a></li>
-            <li sec:authorize="hasAnyRole('ROLE_STUDENT', 'ROLE_DOZENT')"><a href="/kurse/meine-kurse" class="nav-button">Meine
+            <li sec:authorize="hasAnyRole('ROLE_STUDENT', 'ROLE_DOZENT')"><a href="/kurse/meine-kurse"
+                                                                             class="nav-button">Meine
                 Kurse</a></li>
             <li sec:authorize="isAuthenticated()"><a href="/nutzerprofil" class="nav-button">Profil</a></li>
             <li sec:authorize="isAuthenticated()">

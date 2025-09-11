@@ -22,20 +22,24 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/**", "/alle-studenten", "/alle-dozenten").hasRole("ADMIN") // zugriff auf diese pfade ist nur für admins erlaubt
-                        .requestMatchers("/einheiten/create/**").hasRole("DOZENT")
+                        .requestMatchers("/api/**").hasRole("ADMIN") // zugriff auf diese pfade ist nur für admins erlaubt
+                        .requestMatchers("/einheiten/create/**").hasAnyRole("DOZENT", "ADMIN") // Einheit erstellen für Dozenten und Admins
                         .requestMatchers("/kurse/create").hasAnyRole("DOZENT", "ADMIN") // Kurs erstellen für Dozenten und Admins
                         .requestMatchers("/kurse/meine-kurse").authenticated() // Meine Kurse für alle authentifizierten Rollen
+                        .requestMatchers("/module/create").hasAnyRole("DOZENT", "ADMIN")// Modul erstellen für Dozenten und Admins
+                        .requestMatchers("/module/alle-module").authenticated() // Alle Module für alle authentifizierten Rollen
                         .requestMatchers("/nutzerprofil").authenticated() // Nutzerprofil für alle eingeloggten Benutzer
                         .requestMatchers(
                                 "/register", "/login", "/signup_error", "/signin_error",
-                                "/auth/register", "/auth/login",
+                                "/auth/register", "/auth/login", "/access-denied",
                                 "*.css", "/kurse/alle-kurse",
                                 "/h2-console/**", "/").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
                         .defaultSuccessUrl("/", true))
+                .exceptionHandling(ex -> ex
+                        .accessDeniedPage("/access-denied"))
                 .csrf(csrf -> csrf
                         .ignoringRequestMatchers("/h2-console/**", "/auth/register", "auth/login"))
                 .logout(logout -> logout.logoutUrl("/logout") // standard logout controller. wird von spring bereitgestellt

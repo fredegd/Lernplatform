@@ -14,24 +14,31 @@
             <p><strong>Vorname:</strong> <span th:text="${user.vorname}"></span></p>
             <p><strong>Nachname:</strong> <span th:text="${user.nachname}"></span></p>
             <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
-            <p><strong>Rolle:</strong> <span th:text="${user.role}"></span></p>
+            <p><strong>Rolle:</strong>
+                <span th:switch="${user.role.name()}">
+                    <span th:case="'ROLE_STUDENT'">Student</span>
+                    <span th:case="'ROLE_ADMIN'">Administrator</span>
+                    <span th:case="'ROLE_DOZENT'">Dozent/Kursleiter</span>
+                    <span th:case="*" th:text="${user.role}"></span>
+                </span>
+            </p>
 
         </div>
     </div>
 
     <div class="side-info">
-        <h2>Aktionen:</h2>
+        <h3>Aktionen:</h3>
         <div sec:authorize="hasRole('ROLE_STUDENT')" class="container">
-            <a href="/kurse/meine-kurse" class="button">Meine Kurse anzeigen</a>
+            <a href="/kurse/meine-kurse" class="button action-button">Meine Kurse <img th:src="@{/icons/file.svg}" alt="Hinzufügen" class="icon"/></a>
         </div>
         <div sec:authorize="hasRole('ROLE_DOZENT')" class="container">
-            <a href="/kurse/meine-kurse" class="button">Meine Kurse anzeigen</a>
-            <a href="/module/create" class="button">Neues Modul erstellen</a>
-            <a href="/kurse/create" class="button">Neuen Kurs erstellen</a>
+            <a href="/kurse/meine-kurse" class="button  action-button">Meine Kurse <img th:src="@{/icons/file.svg}" alt="Hinzufügen" class="icon"/></a>
+            <a href="/module/create" class="button action-button">Modul erstellen <img th:src="@{/icons/plus.svg}" alt="Hinzufügen" class="icon"/></a>
+            <a href="/kurse/create" class="button action-button">Kurs erstellen <img th:src="@{/icons/plus.svg}" alt="Hinzufügen" class="icon"/></a>
         </div>
         <div sec:authorize="hasRole('ROLE_ADMIN')" class="container">
-            <a href="/module/create" class="button">Neues Modul erstellen</a>
-            <a href="/kurse/create" class="button">Neuen Kurs erstellen</a>
+            <a href="/module/create" class="button action-button">Modul erstellen <img th:src="@{/icons/plus.svg}" alt="Hinzufügen" class="icon"/></a>
+            <a href="/kurse/create" class="button action-button">Kurs erstellen <img th:src="@{/icons/plus.svg}" alt="Hinzufügen" class="icon"/></a>
         </div>
     </div>
 
