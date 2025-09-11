@@ -42,14 +42,17 @@ public class ModulController {
     public String createModul(@ModelAttribute("modulForm") @Valid ModulForm modulForm,
                               BindingResult bindingResult,
                               @AuthenticationPrincipal String email) {
-        log.info("Modul-Erstellung gestartet durch Benutzer: {}", email);
+        UserProfile user = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> {
+                    log.error("Benutzer mit der angegebenen E-Mail nicht gefunden.");
+                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
+                });
+        log.info("Modul-Erstellung gestartet durch Benutzer-ID: {}", user.getId());
+
         if (bindingResult.hasErrors()) {
             log.warn("Fehler beim Erstellen des Moduls: {}", bindingResult.getAllErrors());
             return "create-modul";
         }
-
-        UserProfile user = userProfileRepository.findByEmail(email)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
         Modul modul = new Modul();
         modul.setTitel(modulForm.titel());
@@ -58,7 +61,7 @@ public class ModulController {
         modul.setOwner(user);
 
         this.modulRepository.save(modul);
-        log.info("Modul '{}' erfolgreich erstellt von {}", modul.getTitel(), email);
+        log.info("Modul '{}' erfolgreich erstellt von Benutzer-ID: {}", modul.getTitel(), user.getId());
 
         return "redirect:/module/alle-module";
     }

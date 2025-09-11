@@ -45,3 +45,6 @@ out/
 logs/
 *.log.*
 !logs/.gitkeep
+
+### Database ###
+*.trace.db

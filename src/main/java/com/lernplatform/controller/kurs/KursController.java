@@ -48,17 +48,17 @@ public class KursController {
     public String createKurs(@ModelAttribute("kursForm") @Valid KursForm kursForm,
                              BindingResult bindingResult,
                              @AuthenticationPrincipal String email) {
-        log.info("Kurs-Erstellung gestartet durch Benutzer: {}", email);
+        UserProfile currentUser = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> {
+                    log.error("Benutzer mit der angegebenen E-Mail nicht gefunden.");
+                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
+                });
+        log.info("Kurs-Erstellung gestartet durch Benutzer-ID: {}", currentUser.getId());
+
         if (bindingResult.hasErrors()) {
             log.warn("Fehler beim Erstellen des Kurses: {}", bindingResult.getAllErrors());
             return "create-kurs";
         }
-
-        UserProfile currentUser = userProfileRepository.findByEmail(email)
-                .orElseThrow(() -> {
-                    log.error("Benutzer mit Email {} nicht gefunden.", email);
-                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
-                });
 
         UserProfile kursLeiter;
         if (currentUser.getRole() == UserRole.ROLE_ADMIN) {
@@ -85,7 +85,7 @@ public class KursController {
         kurs.setModul(modul);
 
         this.kursRepository.save(kurs);
-        log.info("Kurs '{}' erfolgreich erstellt von {}", kurs.getTitel(), email);
+        log.info("Kurs '{}' erfolgreich erstellt von Benutzer-ID: {}", kurs.getTitel(), currentUser.getId());
 
         return "redirect:/kurse/alle-kurse";
     }
@@ -94,7 +94,12 @@ public class KursController {
     @Transactional
     public String registerForKurs(@PathVariable Long kursId,
                                   @AuthenticationPrincipal String email) {
-        log.info("Kursanmeldung gestartet für Kurs-ID: {} durch Benutzer: {}", kursId, email);
+        UserProfile user = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> {
+                    log.error("Benutzer mit der angegebenen E-Mail nicht gefunden.");
+                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
+                });
+        log.info("Kursanmeldung gestartet für Kurs-ID: {} durch Benutzer-ID: {}", kursId, user.getId());
 
         Kurs kurs = kursRepository.findById(kursId)
                 .orElseThrow(() -> {
@@ -102,16 +107,10 @@ public class KursController {
                     return new ResponseStatusException(HttpStatus.NOT_FOUND);
                 });
 
-        UserProfile user = userProfileRepository.findByEmail(email)
-                .orElseThrow(() -> {
-                    log.error("Benutzer mit Email {} nicht gefunden.", email);
-                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
-                });
-
         kurs.getTeilnehmende().add(user);
         user.getEnrolledKurse().add(kurs);
         kursRepository.save(kurs);
-        log.info("Benutzer {} erfolgreich für Kurs '{}' angemeldet", email, kurs.getTitel());
+        log.info("Benutzer-ID: {} erfolgreich für Kurs '{}' angemeldet", user.getId(), kurs.getTitel());
 
         return "redirect:/kurse/alle-kurse";
     }
@@ -120,7 +119,12 @@ public class KursController {
     @Transactional
     public String unregisterFromKurs(@PathVariable Long kursId,
                                      @AuthenticationPrincipal String email) {
-        log.info("Kursabmeldung gestartet für Kurs-ID: {} durch Benutzer: {}", kursId, email);
+        UserProfile user = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> {
+                    log.error("Benutzer mit der angegebenen E-Mail nicht gefunden.");
+                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
+                });
+        log.info("Kursabmeldung gestartet für Kurs-ID: {} durch Benutzer-ID: {}", kursId, user.getId());
 
         Kurs kurs = kursRepository.findById(kursId)
                 .orElseThrow(() -> {
@@ -128,16 +132,10 @@ public class KursController {
                     return new ResponseStatusException(HttpStatus.NOT_FOUND);
                 });
 
-        UserProfile user = userProfileRepository.findByEmail(email)
-                .orElseThrow(() -> {
-                    log.error("Benutzer mit Email {} nicht gefunden.", email);
-                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
-                });
-
         kurs.getTeilnehmende().remove(user);
         user.getEnrolledKurse().remove(kurs);
         kursRepository.save(kurs);
-        log.info("Benutzer {} erfolgreich von Kurs '{}' abgemeldet", email, kurs.getTitel());
+        log.info("Benutzer-ID: {} erfolgreich von Kurs '{}' abgemeldet", user.getId(), kurs.getTitel());
 
         return "redirect:/kurse/alle-kurse";
     }
@@ -191,18 +189,17 @@ public class KursController {
                            @ModelAttribute("kursForm") @Valid KursForm kursForm,
                            BindingResult bindingResult,
                            @AuthenticationPrincipal String email) {
-        log.info("Kurs-Bearbeitung gestartet für Kurs-ID: {} durch Benutzer: {}", kursId, email);
+        UserProfile currentUser = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> {
+                    log.error("Benutzer mit der angegebenen E-Mail nicht gefunden.");
+                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
+                });
+        log.info("Kurs-Bearbeitung gestartet für Kurs-ID: {} durch Benutzer-ID: {}", kursId, currentUser.getId());
 
         if (bindingResult.hasErrors()) {
             log.warn("Fehler beim Bearbeiten des Kurses {}: {}", kursId, bindingResult.getAllErrors());
             return "edit-kurs";
         }
-
-        UserProfile currentUser = userProfileRepository.findByEmail(email)
-                .orElseThrow(() -> {
-                    log.error("Benutzer mit Email {} nicht gefunden.", email);
-                    return new ResponseStatusException(HttpStatus.NOT_FOUND);
-                });
 
         Kurs kurs = kursRepository.findById(kursId)
                 .orElseThrow(() -> {
