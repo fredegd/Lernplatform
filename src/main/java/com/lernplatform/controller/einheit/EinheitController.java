@@ -88,5 +88,26 @@ public class EinheitController {
 
         return "redirect:/kurse/details/" + kursId;
     }
+
+    @PostMapping("/delete/{einheitId}")
+    public String deleteEinheit(@PathVariable Long einheitId, @AuthenticationPrincipal String email) {
+        Einheit einheit = einheitRepository.findById(einheitId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Einheit not found"));
+
+        Kurs kurs = einheit.getKurs();
+        Long kursId = kurs.getId();
+
+        UserProfile user = userProfileRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        // Permission check: User must be the course leader or an admin
+        if (!kurs.getKursLeiter().getId().equals(user.getId()) && !user.getRole().equals(com.lernplatform.model.auth.UserRole.ROLE_ADMIN)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You do not have permission to delete this unit.");
+        }
+
+        einheitRepository.delete(einheit);
+
+        return "redirect:/kurse/details/" + kursId;
+    }
 }
 
